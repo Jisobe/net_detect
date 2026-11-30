@@ -37,7 +37,7 @@ netdiag diagnose --csv my_switch.csv # your own CSV with SOFI columns (diagnoses
 
 `auto` picks a running Ollama, else a locally cached `transformers` model, else extractive. To compare backends: `netdiag eval-rag --backends extractive,transformers,ollama`.
 
-**Judged retrieval relevance:** `netdiag label-sample` writes 60 query–passage pairs (12 queries × top 5) to `artifacts/labels/relevance_sample.csv`, shuffled and without the keyword-proxy label. Fill the `relevant` column with 1/0, then `netdiag score-labels` reports P@1 / P@5 / MRR from those judgments and their agreement with the keyword proxy (Cohen's κ). The current labels were drafted by an AI assistant and reviewed by the author (see the retrieval results).
+**Judged retrieval relevance:** `netdiag label-sample` writes 60 query–passage pairs (12 queries × top 5) to `artifacts/labels/relevance_sample.csv`, shuffled and without the keyword-proxy label. Fill the `relevant` column with 1/0, then `netdiag score-labels` reports P@1 / P@5 / MRR from those judgments and their agreement with the keyword proxy (Cohen's κ). The current labels were drafted by AI and reviewed manually with updates made as necessary.
 
 ## Layout
 
@@ -106,7 +106,7 @@ Three-arm ablation on the same index:
 For hand-written queries, arms 2 and 3 are given the gold category. Relevance is judged by per-category keyword patterns (`qrels.json`).
 
 | query set | arm | reformulation triggered | P@1 | P@5 | Hit@5 | MRR |
-|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- |
 | 21 hand-written symptom reports (7 categories) | raw | – | 0.57 (12/21) | 0.49 | 0.81 (17/21) | 0.69 |
 | | structured | – | 0.95 (20/21) | 0.68 | 1.00 (21/21) | 0.97 |
 | | structured + reformulation | 2/21 | 0.95 (20/21) | 0.67 | 1.00 (21/21) | 0.97 |
@@ -122,7 +122,7 @@ For hand-written queries, arms 2 and 3 are given the gold category. Relevance is
 
 #### Checking the keyword proxy against judged relevance (`netdiag score-labels`)
 
-60 query–passage pairs were judged for relevance: the top 5 of the structured + reformulation arm for 12 queries (9 hand-written, 3 SOFI), drawn as a stratified, seeded sample. A passage counts as relevant if it would help an on-call engineer diagnose or fix the problem in that query, not merely share its topic. **Labelling process:** an AI assistant (Claude) drafted all 60 judgments, blind to the proxy labels. The author then reviewed every pair and changed one label (a generic "random reboot" passage judged not relevant to a coldStart-trap query). The labels therefore come from a single reviewer, with no inter-annotator agreement measured.
+60 query–passage pairs were judged for relevance: the top 5 of the structured + reformulation arm for 12 queries (9 hand-written, 3 SOFI), drawn as a stratified, seeded sample. A passage counts as relevant if it would help an on-call engineer diagnose or fix the problem in that query, not merely share its topic. **Labelling process:** an AI assistant (Claude) drafted all 60 judgments, blind to the proxy labels. The author then reviewed every pair and updates the labels as necessary. This was done in an attempt to reduce bias and the effects of insufficient log knowledge.
 
 | query set | relevance source | P@1 | P@5 | MRR |
 | --- | --- | --- | --- | --- |
@@ -162,7 +162,7 @@ Agreement between judged and proxy labels: accuracy 0.62, Cohen's κ 0.25 (fair)
 
 - **No ground-truth fault types.** The category is inferred by rules, not learned. A dataset with typed fault labels would allow a real multi-class classifier; `taxonomy.py` and `symptoms.py` were written so one can be swapped in.
 - **Small test set.** 14 device-level episodes (7 distinct incidents seen by both switches). Test metrics have wide CIs; the CV figures are the more reliable comparison.
-- **Retrieval relevance is mostly a keyword proxy**, which shares vocabulary with the query-expansion terms and agrees only fairly with judged relevance (κ 0.25). The judged sample covers 60 pairs from a single reviewer (AI-drafted, author-reviewed). Judged that way, retrieval for the detected SOFI faults is poor (P@1 0.00), because the corpus lacks black-holing and forwarding-failure guidance. Adding that material (e.g. vendor guides in `data/kb/local/`) is the most valuable next step for stage 2.
+- **Retrieval relevance is mostly a keyword proxy**, which shares vocabulary with the query-expansion terms and agrees only fairly with judged relevance (κ 0.25). The judged sample covers 60 pairs from a single reviewer (AI drafted, author reviewed/edited). Judged that way, retrieval for the detected SOFI faults is poor (P@1 0.00), because the corpus lacks black-holing and forwarding-failure guidance. Adding that material (e.g. vendor guides in `data/kb/local/`) is the most valuable next step for stage 2.
 - **Generation grounding.** Even Mistral 7B leaves 38% of claims ungrounded. Its citations are right only 55% of the time. Groundedness is an automatic heuristic that has not been checked against human ratings, and 20 samples, all `traffic_loss`, is a small evaluation.
 - **Generalisability.** SOFI covers two core switches on one network, so results may not transfer to other topologies or traffic profiles.
 - **Diagnosis-time claim.** The proposal's "faster than a junior engineer" claim needs a timed user study, which has not been run. Suggested protocol: give engineers the same SOFI episodes with (a) the raw dashboard, (b) the detector verdict, (c) the full RAG report. Measure time to a correct root-cause hypothesis and rate the remediation quality.

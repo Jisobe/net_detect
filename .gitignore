@@ -11,3 +11,5 @@ data/kb/local/*
 !data/kb/local/README.md
 artifacts/*.joblib
 *.egg-info/
+.ruff_cache/
+.DS_Store

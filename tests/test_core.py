@@ -7,8 +7,13 @@ import pandas as pd
 import pytest
 
 from netdiag import data, symptoms
+from netdiag.classifier import TrafficDropHeuristic, best_f1_threshold
+from netdiag.evaluation.compare import has_sections, remediation_steps, term_coverage
+from netdiag.evaluation.groundedness import extract_claims
+from netdiag.evaluation.labeling import _kappa
 from netdiag.evaluation.retrieval_eval import metrics_at_k
-from netdiag.kb.ingest import chunk_document, parse_rfc, parse_wikipedia
+from netdiag.generation import ExtractiveBackend, build_user_prompt, split_sentences
+from netdiag.kb.ingest import chunk_document, parse_html, parse_rfc, parse_wikipedia, word_count
 from netdiag.retrieval import Passage, Retriever, build_query
 from netdiag.taxonomy import CATEGORIES
 
@@ -78,7 +83,25 @@ def test_splits_keep_time_blocks_together():
     split = data.assign_splits(df, block_hours=1)
     block = df["timestamp"] // 3600
     assert (pd.crosstab(block, split) > 0).sum(axis=1).max() == 1
-    assert set(split) == {"train", "val", "test"}
+    assert set(split) == {"train", "test"}
+    # the test split gets at least three fault-bearing blocks, and about 15% of rows
+    assert df.loc[split == "test"].groupby(block)["label"].max().sum() >= 3
+    assert 0.1 < (split == "test").mean() < 0.3
+
+
+def test_split_groups_merge_episode_crossing_block_boundary():
+    # 20 polls an hour; a fault episode at polls 18-22 crosses the boundary between hours 0 and 1
+    df = synthetic_sofi(60, label_at=set(range(18, 23)), start=1_560_000_000 - 1_560_000_000 % 3600)
+    groups = data.split_groups(df, block_hours=1)
+    assert groups[17] == groups[23]                # hours 0 and 1 merged
+    assert groups[45] != groups[0]                 # hour 2 untouched
+
+
+def test_random_row_split_is_stratified():
+    df = synthetic_sofi(400, label_at=set(range(0, 400, 10)))
+    split = data.random_row_splits(df)
+    assert set(split) == {"train", "test"}
+    assert df.loc[split == "test", "label"].mean() == pytest.approx(0.1, abs=0.02)
 
 
 def test_profiler_detects_traffic_loss():
@@ -121,6 +144,31 @@ def test_rfc_parser_and_chunker_skip_boilerplate():
     chunks = chunk_document("rfc", "RFC", "u", parse_rfc(text), size=100, overlap=10)
     assert chunks and all(c.section == "1.  Introduction" for c in chunks)
     assert not any("Page 3" in c.text for c in chunks)
+
+
+def test_rfc_parser_handles_unnumbered_headings_and_bare_running_headers():
+    body = "   The gateway sends an echo reply message to the source host. " * 30
+    text = (f"Introduction\n\n{body}\n\n[Page 2]\n\fSeptember 1981\nRFC 792\n\n"
+            f"Echo or Echo Reply Message\n\n{body}\n")
+    pairs = list(parse_rfc(text))
+    assert {s for s, _ in pairs} == {"Introduction", "Echo or Echo Reply Message"}
+    assert not any("September 1981" in p or "RFC 792" in p for _, p in pairs)
+
+
+def test_chunker_respects_token_budget():
+    pairs = [("Sec", " ".join(f"w{i}" for i in range(400)))]
+    # count tokens as words: budget 60 minus the 3-word "T - Sec:" prefix -> at most 57 words
+    chunks = chunk_document("d", "T", "u", pairs, size=180, overlap=10, token_budget=60, count_tokens=word_count)
+    assert len(chunks) > 5
+    assert all(word_count(c.embedding_text()) <= 60 for c in chunks)
+    # without a budget the word limit applies
+    assert max(word_count(c.text) for c in chunk_document("d", "T", "u", pairs, size=180, overlap=10)) == 180
+
+
+def test_html_parser_tracks_sections():
+    html = ("<html><body><main><h2>Basic Connectivity Tests¶</h2><p>Use ping and traceroute to verify "
+            "reachability.</p><nav>skip me</nav></main></body></html>")
+    assert list(parse_html(html)) == [("Basic Connectivity Tests", "Use ping and traceroute to verify reachability.")]
 
 
 def test_wikipedia_parser_sections():
@@ -178,3 +226,49 @@ def test_feature_columns_exclude_identifiers():
     cols = data.feature_columns(df)
     assert not {"timestamp", "range", "label", "device", "Device_uptime"} & set(cols)
     assert np.isfinite(df[cols].select_dtypes("number").fillna(0).to_numpy()).all()
+
+
+def test_traffic_drop_heuristic_ranks_drops_higher():
+    X = pd.DataFrame({"total_traffic__log_ratio": [0.0, -4.0, np.nan, -1.0]})
+    p = TrafficDropHeuristic().fit(X).predict_proba(X)[:, 1]
+    assert p[1] > p[3] > p[0] == p[2]
+
+
+def test_best_f1_threshold_separates_perfectly():
+    y = np.array([0, 0, 0, 1, 1])
+    assert best_f1_threshold(y, np.array([0.1, 0.2, 0.3, 0.8, 0.9])) == pytest.approx(0.8)
+
+
+def test_claim_extraction_and_rag_metrics():
+    text = ("## Likely root cause\nA duplex mismatch on the uplink port [1].\n\n## Explanation\nx\n\n"
+            "## Remediation steps\n1. Check autonegotiation settings on both ends [2].\n"
+            "2. Replace the patch cable if CRC errors persist.\n")
+    claims = extract_claims(text)
+    assert len(claims) == 3 and not any(c.startswith("#") for c in claims)
+    assert remediation_steps(text) == 2
+    assert has_sections(text) == 0.75
+    assert term_coverage(text, "interface_errors") > 0
+
+
+def test_split_sentences_filters_fragments():
+    s = split_sentences("Check the cable on both ends of the link. Ok. Replace the transceiver if errors persist.")
+    assert s == ["Check the cable on both ends of the link.", "Replace the transceiver if errors persist."]
+
+
+def test_user_prompt_numbers_passages():
+    passages = [Passage("a", "RFC 2863", "3.1", "u", "ifOperStatus text", 0.7),
+                Passage("b", "Wiki", "Intro", "u", "other text", 0.6)]
+    prompt = build_user_prompt("telemetry here", "link_down", [("link_down", 1.0)], passages)
+    assert "[1] RFC 2863, 3.1" in prompt and "[2] Wiki, Intro" in prompt
+    assert "<telemetry>\ntelemetry here" in prompt
+
+
+def test_extractive_backend_without_passages():
+    out = ExtractiveBackend().diagnose("x", "traffic_loss", [("traffic_loss", 1.0)], [])
+    assert out.startswith("## Likely root cause") and "No supporting passages" in out
+
+
+def test_kappa():
+    a = np.array([1, 1, 0, 0])
+    assert _kappa(a, a) == 1.0
+    assert _kappa(a, 1 - a) == -1.0

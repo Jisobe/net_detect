@@ -60,7 +60,7 @@ def fetch_all(force: bool = False) -> list[dict]:
         save(doc_id, "txt", f"Wikipedia: {title}", page_url, "wikipedia", wiki)
 
     for doc_id, url in WEB_PAGES.items():
-        save(doc_id, "html", doc_id.replace("-", " ").title(), url, "web", lambda u=url: _get(u).text)
+        save(doc_id, "html", doc_id.replace("-", " ").title().replace("Vyos", "VyOS"), url, "web", lambda u=url: _get(u).text)
 
     (out_dir / "manifest.json").write_text(json.dumps(manifest, indent=2))
     return manifest

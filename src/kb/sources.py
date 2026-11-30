@@ -18,6 +18,8 @@ RFCS = {
     "rfc5880": "Bidirectional Forwarding Detection (BFD)",
     "rfc2544": "Benchmarking Methodology for Network Interconnect Devices",
     "rfc7680": "A One-Way Loss Metric for IP Performance Metrics (IPPM)",
+    "rfc2681": "A Round-trip Delay Metric for IPPM",
+    "rfc7679": "A One-Way Delay Metric for IP Performance Metrics (IPPM)",
     "rfc7799": "Active and Passive Metrics and Methods",
     "rfc5424": "The Syslog Protocol",
 }
@@ -43,9 +45,23 @@ WIKIPEDIA = [
     "Unidirectional Link Detection",
     "Link Layer Discovery Protocol",
     "Network monitoring",
+    # Added for the two weakest retrieval categories (latency, device restart) and CRC errors.
+    "Round-trip delay",
+    "Queueing delay",
+    "Jitter",
+    "Network performance",
+    "Ethernet flow control",
+    "Cyclic redundancy check",
+    "Reboot (computing)",
+    "Watchdog timer",
+    "Crash (computing)",
 ]
 
 WEB_PAGES = {
     "linux-interface-statistics": "https://www.kernel.org/doc/html/latest/networking/statistics.html",
-    "vyos-troubleshooting": "https://docs.vyos.io/en/latest/troubleshooting/index.html",
+    # The VyOS troubleshooting index is only a table of contents; fetch its content pages.
+    "vyos-troubleshooting-connectivity": "https://docs.vyos.io/en/latest/troubleshooting/connectivity.html",
+    "vyos-troubleshooting-interfaces": "https://docs.vyos.io/en/latest/troubleshooting/interfaces.html",
+    "vyos-troubleshooting-monitoring": "https://docs.vyos.io/en/latest/troubleshooting/monitoring.html",
+    "vyos-troubleshooting-system": "https://docs.vyos.io/en/latest/troubleshooting/system.html",
 }

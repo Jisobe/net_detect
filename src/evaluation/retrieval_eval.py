@@ -78,9 +78,13 @@ CANONICAL_QUERIES = {
 def build_qrels(chunks) -> dict[str, set[str]]:
     qrels = {}
     for key, cat in CATEGORIES.items():
-        pats = [re.compile(p, re.I) for p in cat.relevance]
-        qrels[key] = {c.chunk_id for c in chunks
-                      if sum(bool(p.search(f"{c.section} {c.text}")) for p in pats) >= cat.min_matches}
+        pats = [re.compile(p, re.IGNORECASE) for p in cat.relevance]
+        qrels[key] = {
+            c.chunk_id
+            for c in chunks
+            if sum(bool(p.search(f"{c.section} {c.text}")) for p in pats)
+            >= cat.min_matches
+        }
     return qrels
 
 
@@ -91,7 +95,9 @@ def metrics_at_k(retrieved: list[str], relevant: set[str], ks=(1, 3, 5, 10)) -> 
         out[f"P@{k}"] = hits / k
         out[f"R@{k}"] = hits / len(relevant) if relevant else 0.0
         out[f"Hit@{k}"] = float(hits > 0)
-    rank = next((i for i, cid in enumerate(retrieved, start=1) if cid in relevant), None)
+    rank = next(
+        (i for i, cid in enumerate(retrieved, start=1) if cid in relevant), None
+    )
     out["MRR"] = 1.0 / rank if rank else 0.0
     return out
 
@@ -112,26 +118,41 @@ def sofi_queries(max_per_category: int = 15) -> list[dict]:
             continue
         counts[cat] = counts.get(cat, 0) + 1
         ranked = prof.ranked()
-        out.append({"category": cat, "text": prof.description,
-                    "evidence": [e for k, _ in ranked for e in prof.evidence.get(k, [])],
-                    "alt": [k for k, _ in ranked[1:3]], "source": "sofi-test"})
+        out.append(
+            {
+                "category": cat,
+                "text": prof.description,
+                "evidence": [e for k, _ in ranked for e in prof.evidence.get(k, [])],
+                "alt": [k for k, _ in ranked[1:3]],
+                "source": "sofi-test",
+            }
+        )
     return out
 
 
 def chunk_token_stats(chunks, limit: int = 256) -> dict:
     """Embedding-input length of every chunk under the embedder's tokenizer (+2 special tokens)."""
     lens = np.array([embedder_token_count(c.embedding_text()) + 2 for c in chunks])
-    return {"n_chunks": len(lens), "limit": limit,
-            "median": float(np.median(lens)), "p90": float(np.percentile(lens, 90)),
-            "max": int(lens.max()), "n_over_limit": int((lens > limit).sum())}
+    return {
+        "n_chunks": len(lens),
+        "limit": limit,
+        "median": float(np.median(lens)),
+        "p90": float(np.percentile(lens, 90)),
+        "max": int(lens.max()),
+        "n_over_limit": int((lens > limit).sum()),
+    }
 
 
 def run_arm(arm: str, q: dict, store: VectorStore, retriever: Retriever, k: int):
     evidence = q.get("evidence") or [q["text"]]
     if arm == "raw":
         return store.query(q["text"], k), False
-    res = retriever.retrieve(q["category"], evidence, alt_categories=q.get("alt"),
-                             agentic=(arm == "structured+reformulation"))
+    res = retriever.retrieve(
+        q["category"],
+        evidence,
+        alt_categories=q.get("alt"),
+        agentic=(arm == "structured+reformulation"),
+    )
     return res.passages, res.reformulated
 
 
@@ -143,10 +164,15 @@ def evaluate_retrieval(k: int = 10, include_sofi: bool = True) -> dict:
     chunks = read_chunks()
     qrels = build_qrels(chunks)
     config.REPORTS_DIR.mkdir(parents=True, exist_ok=True)
-    (config.REPORTS_DIR / "qrels.json").write_text(json.dumps({c: sorted(v) for c, v in qrels.items()}, indent=1))
+    (config.REPORTS_DIR / "qrels.json").write_text(
+        json.dumps({c: sorted(v) for c, v in qrels.items()}, indent=1)
+    )
 
-    queries = [{"category": c, "text": q, "source": "hand-written"}
-               for c, qs in CANONICAL_QUERIES.items() for q in qs]
+    queries = [
+        {"category": c, "text": q, "source": "hand-written"}
+        for c, qs in CANONICAL_QUERIES.items()
+        for q in qs
+    ]
     if include_sofi:
         queries += sofi_queries()
 
@@ -158,58 +184,113 @@ def evaluate_retrieval(k: int = 10, include_sofi: bool = True) -> dict:
             passages, reformulated = run_arm(arm, q, store, retriever, k)
             ids = [p.chunk_id for p in passages]
             m = metrics_at_k(ids, qrels[q["category"]])
-            rows.append({"query_id": qi, "category": q["category"], "source": q["source"], "arm": arm,
-                         "reformulated": reformulated, "top1_cosine": passages[0].score if passages else 0.0,
-                         **m})
-            runs.append({"query_id": qi, "source": q["source"], "category": q["category"], "arm": arm,
-                         "query": q["text"], "evidence": q.get("evidence"), "retrieved": ids,
-                         "keyword_relevant": [cid in qrels[q["category"]] for cid in ids]})
+            rows.append(
+                {
+                    "query_id": qi,
+                    "category": q["category"],
+                    "source": q["source"],
+                    "arm": arm,
+                    "reformulated": reformulated,
+                    "top1_cosine": passages[0].score if passages else 0.0,
+                    **m,
+                }
+            )
+            runs.append(
+                {
+                    "query_id": qi,
+                    "source": q["source"],
+                    "category": q["category"],
+                    "arm": arm,
+                    "query": q["text"],
+                    "evidence": q.get("evidence"),
+                    "retrieved": ids,
+                    "keyword_relevant": [cid in qrels[q["category"]] for cid in ids],
+                }
+            )
 
     df = pd.DataFrame(rows)
     metric_cols = ["P@1", "P@3", "P@5", "P@10", "R@10", "Hit@1", "Hit@5", "MRR"]
-    summary = (df.groupby(["source", "arm"], sort=False)
-                 .agg(n=("query_id", "size"), reformulation_rate=("reformulated", "mean"),
-                      **{c: (c, "mean") for c in metric_cols})
-                 .round(3).reset_index())
-    hits = (df.assign(p1=df["P@1"] > 0, h5=df["Hit@5"] > 0)
-              .groupby(["source", "arm"], sort=False)[["p1", "h5", "reformulated"]].sum().astype(int)
-              .reset_index())
+    summary = (
+        df.groupby(["source", "arm"], sort=False)
+        .agg(
+            n=("query_id", "size"),
+            reformulation_rate=("reformulated", "mean"),
+            **{c: (c, "mean") for c in metric_cols},
+        )
+        .round(3)
+        .reset_index()
+    )
+    hits = (
+        df.assign(p1=df["P@1"] > 0, h5=df["Hit@5"] > 0)
+        .groupby(["source", "arm"], sort=False)[["p1", "h5", "reformulated"]]
+        .sum()
+        .astype(int)
+        .reset_index()
+    )
     best = df[df["arm"] == "structured+reformulation"]
-    by_cat = best.groupby(["source", "category"])[metric_cols].mean().round(3).reset_index()
+    by_cat = (
+        best.groupby(["source", "category"])[metric_cols].mean().round(3).reset_index()
+    )
     by_cat.insert(2, "n", best.groupby(["source", "category"]).size().to_numpy())
     tokens = chunk_token_stats(chunks)
 
     result = {
-        "k": k, "n_queries": int(df["query_id"].nunique()),
-        "n_queries_by_source": df[df["arm"] == "raw"]["source"].value_counts().to_dict(),
+        "k": k,
+        "n_queries": int(df["query_id"].nunique()),
+        "n_queries_by_source": df[df["arm"] == "raw"]["source"]
+        .value_counts()
+        .to_dict(),
         "relevant_chunks_per_category": {c: len(v) for c, v in qrels.items()},
         "chunk_tokens": tokens,
         "summary": summary.to_dict(orient="records"),
         "counts": hits.to_dict(orient="records"),
         "by_category_reformulation_arm": by_cat.to_dict(orient="records"),
     }
-    (config.REPORTS_DIR / "retrieval_metrics.json").write_text(json.dumps(result, indent=2))
+    (config.REPORTS_DIR / "retrieval_metrics.json").write_text(
+        json.dumps(result, indent=2)
+    )
     (config.REPORTS_DIR / "retrieval_runs.json").write_text(json.dumps(runs, indent=1))
 
-    table = ["| query set | arm | n | reformulated | P@1 (hits/n) | P@5 | Hit@5 (hits/n) | MRR |",
-             "|---|---|---|---|---|---|---|---|"]
+    table = [
+        "| query set | arm | n | reformulated | P@1 (hits/n) | P@5 | Hit@5 (hits/n) | MRR |",
+        "|---|---|---|---|---|---|---|---|",
+    ]
     for s, h in zip(summary.to_dict(orient="records"), hits.to_dict(orient="records")):
-        table.append(f"| {s['source']} | {s['arm']} | {s['n']} | {h['reformulated']}/{s['n']} | "
-                     f"{_fmt(s['P@1'], h['p1'], s['n'])} | {s['P@5']:.2f} | "
-                     f"{_fmt(s['Hit@5'], h['h5'], s['n'])} | {s['MRR']:.2f} |")
-    md = ["# Retrieval evaluation", "",
-          f"{result['n_queries']} queries ({', '.join(f'{n} {s}' for s, n in result['n_queries_by_source'].items())}), "
-          f"k = {k}, {tokens['n_chunks']} chunks. Relevance = category keyword patterns (see `qrels.json`).", "",
-          "Arms: `raw` = free text only; `structured` = category + evidence query (gold category for "
-          "hand-written queries); `structured+reformulation` = plus the agentic re-query when best cosine < "
-          f"{config.RETRIEVAL_CONFIDENCE_THRESHOLD}.", "",
-          "## Overall", "", *table, "",
-          "## Full metrics", "", summary.to_markdown(index=False), "",
-          "## By category (structured+reformulation arm)", "", by_cat.to_markdown(index=False), "",
-          f"Chunk embedding length (word pieces incl. special tokens): median {tokens['median']:.0f}, "
-          f"p90 {tokens['p90']:.0f}, max {tokens['max']}; {tokens['n_over_limit']} of {tokens['n_chunks']} "
-          f"exceed the {tokens['limit']}-token encoder limit.", "",
-          "Relevant chunks per category: " + ", ".join(f"{c}={n}" for c, n in
-                                                       result["relevant_chunks_per_category"].items())]
+        table.append(
+            f"| {s['source']} | {s['arm']} | {s['n']} | {h['reformulated']}/{s['n']} | "
+            f"{_fmt(s['P@1'], h['p1'], s['n'])} | {s['P@5']:.2f} | "
+            f"{_fmt(s['Hit@5'], h['h5'], s['n'])} | {s['MRR']:.2f} |"
+        )
+    md = [
+        "# Retrieval evaluation",
+        "",
+        (f"{result['n_queries']} queries ({', '.join(f'{n} {s}' for s, n in result['n_queries_by_source'].items())}), "
+        f"k = {k}, {tokens['n_chunks']} chunks. Relevance = category keyword patterns (see `qrels.json`)."),
+        "",
+        ("Arms: `raw` = free text only; `structured` = category + evidence query (gold category for "
+        "hand-written queries); `structured+reformulation` = plus the agentic re-query when best cosine < "
+        f"{config.RETRIEVAL_CONFIDENCE_THRESHOLD}."),
+        "",
+        "## Overall",
+        "",
+        *table,
+        "",
+        "## Full metrics",
+        "",
+        summary.to_markdown(index=False),
+        "",
+        "## By category (structured+reformulation arm)",
+        "",
+        by_cat.to_markdown(index=False),
+        "",
+        (f"Chunk embedding length (word pieces incl. special tokens): median {tokens['median']:.0f}, "
+        f"p90 {tokens['p90']:.0f}, max {tokens['max']}; {tokens['n_over_limit']} of {tokens['n_chunks']} "
+        f"exceed the {tokens['limit']}-token encoder limit."),
+        "",
+        "Relevant chunks per category: "
+        + ", ".join(
+            f"{c}={n}" for c, n in result["relevant_chunks_per_category"].items()
+        ),
+    ]
     (config.REPORTS_DIR / "retrieval_metrics.md").write_text("\n".join(md) + "\n")
     return result

@@ -35,7 +35,12 @@ COUNTERS = (
     "Bits_sent",
 )
 TRAFFIC_COLS = [f"{i}_{c}" for i in INTERFACES for c in ("Bits_received", "Bits_sent")]
-ERROR_COLS = [f"{i}_{c}" for i in INTERFACES for c in COUNTERS if "errors" in c or "discarded" in c]
+ERROR_COLS = [
+    f"{i}_{c}"
+    for i in INTERFACES
+    for c in COUNTERS
+    if "errors" in c or "discarded" in c
+]
 STATUS_COLS = [f"{i}_Operational_status" for i in INTERFACES]
 SPEED_COLS = [f"{i}_Speed" for i in INTERFACES]
 TYPE_COLS = [f"{i}_Interface_type" for i in INTERFACES]
@@ -45,6 +50,7 @@ RAW_FEATURE_COLS = ICMP_COLS + TRAFFIC_COLS + ERROR_COLS + STATUS_COLS + DEVICE_
 
 
 # --------------------------------------------------------------------------- loading
+
 
 def download_sofi(force: bool = False) -> None:
     """Download both SOFI CSVs from Mendeley Data and verify their SHA-256."""
@@ -70,7 +76,9 @@ def load_raw() -> pd.DataFrame:
     for device, meta in config.SOFI_FILES.items():
         path = config.RAW_DIR / meta["filename"]
         if not path.exists():
-            raise FileNotFoundError(f"{path} not found - run `netdiag download-data` first")
+            raise FileNotFoundError(
+                f"{path} not found - run `netdiag download-data` first"
+            )
         # The files use bare CR line endings.
         text = path.read_text().replace("\r\n", "\n").replace("\r", "\n")
         df = pd.read_csv(io.StringIO(text))
@@ -84,10 +92,19 @@ def load_raw() -> pd.DataFrame:
 
 # --------------------------------------------------------------------------- cleaning
 
+
 def clean(df: pd.DataFrame) -> pd.DataFrame:
     """Replace collector sentinels with NaN and drop impossible values."""
     df = df.copy()
-    sentinel_cols = ICMP_COLS + TRAFFIC_COLS + ERROR_COLS + STATUS_COLS + SPEED_COLS + TYPE_COLS + DEVICE_COLS
+    sentinel_cols = (
+        ICMP_COLS
+        + TRAFFIC_COLS
+        + ERROR_COLS
+        + STATUS_COLS
+        + SPEED_COLS
+        + TYPE_COLS
+        + DEVICE_COLS
+    )
     for col in sentinel_cols:
         df[col] = df[col].astype(float).where(df[col] >= 0)
     # IN_Operational_status reports 0 exactly when the IN_* counters are missing;
@@ -98,6 +115,7 @@ def clean(df: pd.DataFrame) -> pd.DataFrame:
 
 
 # --------------------------------------------------------------------------- features
+
 
 def _segments(ts: pd.Series) -> pd.Series:
     """Contiguous runs of samples spaced exactly one polling interval apart."""
@@ -112,7 +130,9 @@ def add_features(df: pd.DataFrame) -> pd.DataFrame:
     w = config.BASELINE_WINDOW
 
     def past(col: str, fn: str) -> pd.Series:
-        return g[col].transform(lambda s: getattr(s.shift(1).rolling(w, min_periods=3), fn)())
+        return g[col].transform(
+            lambda s: getattr(s.shift(1).rolling(w, min_periods=3), fn)()
+        )
 
     feats = {}
     for col in TRAFFIC_COLS:
@@ -129,18 +149,33 @@ def add_features(df: pd.DataFrame) -> pd.DataFrame:
     feats["ICMP_response_time__ratio"] = df["ICMP_response_time"] / rtt_base
 
     # Traffic forwarded through the switch: what arrives on EX should leave on IN.
-    feats["fwd_ratio_ex_to_in"] = np.log1p(df["IN_Bits_sent"]) - np.log1p(df["EX_Bits_received"])
-    feats["fwd_ratio_in_to_ex"] = np.log1p(df["EX_Bits_sent"]) - np.log1p(df["IN_Bits_received"])
-    feats["total_traffic__log_ratio"] = np.log1p(df[TRAFFIC_COLS].sum(axis=1, min_count=1)) - np.log1p(
-        sum(feats[f"{c}__baseline"].fillna(0) for c in TRAFFIC_COLS)
+    feats["fwd_ratio_ex_to_in"] = np.log1p(df["IN_Bits_sent"]) - np.log1p(
+        df["EX_Bits_received"]
     )
+    feats["fwd_ratio_in_to_ex"] = np.log1p(df["EX_Bits_sent"]) - np.log1p(
+        df["IN_Bits_received"]
+    )
+    feats["total_traffic__log_ratio"] = np.log1p(
+        df[TRAFFIC_COLS].sum(axis=1, min_count=1)
+    ) - np.log1p(sum(feats[f"{c}__baseline"].fillna(0) for c in TRAFFIC_COLS))
     # Faults persist for several polls, so short-term memory of the drop helps.
-    short = pd.DataFrame({k: feats[k] for k in ("total_traffic__log_ratio", "fwd_ratio_ex_to_in", "fwd_ratio_in_to_ex")})
+    short = pd.DataFrame(
+        {
+            k: feats[k]
+            for k in (
+                "total_traffic__log_ratio",
+                "fwd_ratio_ex_to_in",
+                "fwd_ratio_in_to_ex",
+            )
+        }
+    )
     short[["device", "segment"]] = df[["device", "segment"]]
     sg = short.groupby(["device", "segment"], sort=False)
     for k in ("total_traffic__log_ratio", "fwd_ratio_ex_to_in", "fwd_ratio_in_to_ex"):
         feats[f"{k}__lag1"] = sg[k].shift(1)
-        feats[f"{k}__mean3"] = sg[k].transform(lambda s: s.rolling(3, min_periods=1).mean())
+        feats[f"{k}__mean3"] = sg[k].transform(
+            lambda s: s.rolling(3, min_periods=1).mean()
+        )
     feats["uptime_reset"] = (g["Device_uptime"].diff() < 0).astype(float)
 
     feats["missing_icmp"] = df["ICMP_ping"].isna().astype(float)
@@ -154,8 +189,14 @@ def add_features(df: pd.DataFrame) -> pd.DataFrame:
 
 def feature_columns(df: pd.DataFrame) -> list[str]:
     """Model inputs: cleaned raw measurements plus engineered features."""
-    raw = [c for c in RAW_FEATURE_COLS if c not in ("Device_uptime",)]  # absolute uptime is spurious
-    eng = [c for c in df.columns if "__" in c or c.startswith(("fwd_", "missing_", "uptime_"))]
+    raw = [
+        c for c in RAW_FEATURE_COLS if c not in ("Device_uptime",)
+    ]  # absolute uptime is spurious
+    eng = [
+        c
+        for c in df.columns
+        if "__" in c or c.startswith(("fwd_", "missing_", "uptime_"))
+    ]
     return raw + eng
 
 
@@ -165,6 +206,7 @@ def load_dataset() -> pd.DataFrame:
 
 
 # --------------------------------------------------------------------------- splits
+
 
 def split_groups(df: pd.DataFrame, block_hours: int = 24) -> np.ndarray:
     """Episode-aware time-block group id for every row.
@@ -190,8 +232,13 @@ def split_groups(df: pd.DataFrame, block_hours: int = 24) -> np.ndarray:
     return blocks.map(find).to_numpy()
 
 
-def assign_splits(df: pd.DataFrame, block_hours: int = 24, test_frac: float = 0.15,
-                  min_fault_groups: int = 3, seed: int = config.RANDOM_SEED) -> pd.Series:
+def assign_splits(
+    df: pd.DataFrame,
+    block_hours: int = 24,
+    test_frac: float = 0.15,
+    min_fault_groups: int = 3,
+    seed: int = config.RANDOM_SEED,
+) -> pd.Series:
     """Train/test split over whole, episode-aware time blocks, stratified at group level.
 
     Adjacent samples of one fault episode are near-duplicates, and both switches
@@ -207,12 +254,18 @@ def assign_splits(df: pd.DataFrame, block_hours: int = 24, test_frac: float = 0.
     cross-validation inside the training partition.
     """
     groups = split_groups(df, block_hours)
-    stats = pd.DataFrame({"g": groups, "y": df["label"].to_numpy()}).groupby("g")["y"].agg(["size", "sum"])
+    stats = (
+        pd.DataFrame({"g": groups, "y": df["label"].to_numpy()})
+        .groupby("g")["y"]
+        .agg(["size", "sum"])
+    )
     rng = np.random.default_rng(seed)
     fault_g = rng.permutation(stats.index[stats["sum"] > 0].to_numpy())
     normal_g = rng.permutation(stats.index[stats["sum"] == 0].to_numpy())
 
-    n_fault = min(len(fault_g) - 1, max(min_fault_groups, round(test_frac * len(fault_g))))
+    n_fault = min(
+        len(fault_g) - 1, max(min_fault_groups, round(test_frac * len(fault_g)))
+    )
     test = list(fault_g[:n_fault])
     target = test_frac * len(df)
     for g in normal_g:
@@ -231,7 +284,9 @@ def random_row_splits(df: pd.DataFrame, seed: int = config.RANDOM_SEED) -> pd.Se
     from sklearn.model_selection import train_test_split
 
     idx = np.arange(len(df))
-    _, test = train_test_split(idx, test_size=0.15, stratify=df["label"].to_numpy(), random_state=seed)
+    _, test = train_test_split(
+        idx, test_size=0.15, stratify=df["label"].to_numpy(), random_state=seed
+    )
     split = np.full(len(df), "train", dtype=object)
     split[test] = "test"
     return pd.Series(split, index=df.index, name="split")
@@ -240,6 +295,8 @@ def random_row_splits(df: pd.DataFrame, seed: int = config.RANDOM_SEED) -> pd.Se
 def fault_episodes(df: pd.DataFrame) -> pd.Series:
     """Episode id for each fault row (consecutive fault samples on one device), else -1."""
     df = df.sort_values(["device", "timestamp"])
-    new = (df["label"] == 1) & ((df["label"].shift(1) != 1) | (df["device"] != df["device"].shift(1)))
+    new = (df["label"] == 1) & (
+        (df["label"].shift(1) != 1) | (df["device"] != df["device"].shift(1))
+    )
     ep = new.cumsum().where(df["label"] == 1, -1)
     return ep.reindex(df.index)

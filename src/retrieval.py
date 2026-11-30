@@ -3,9 +3,9 @@ with an agentic query-reformulation step when the first retrieval is low-confide
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from functools import lru_cache
-from typing import Callable
 
 import numpy as np
 
@@ -23,8 +23,12 @@ def get_embedder():
 
 
 def embed(texts: list[str], batch_size: int = 64) -> np.ndarray:
-    return get_embedder().encode(texts, batch_size=batch_size, normalize_embeddings=True,
-                                 show_progress_bar=len(texts) > 500)
+    return get_embedder().encode(
+        texts,
+        batch_size=batch_size,
+        normalize_embeddings=True,
+        show_progress_bar=len(texts) > 500,
+    )
 
 
 @dataclass
@@ -51,30 +55,48 @@ class VectorStore:
             self.client.delete_collection(COLLECTION)
         except Exception:  # collection did not exist yet
             pass
-        col = self.client.create_collection(COLLECTION, metadata={"hnsw:space": "cosine"})
+        col = self.client.create_collection(
+            COLLECTION, metadata={"hnsw:space": "cosine"}
+        )
         vectors = embed([c.embedding_text() for c in chunks])
         for start in range(0, len(chunks), 1000):
-            batch = chunks[start:start + 1000]
+            batch = chunks[start : start + 1000]
             col.add(
                 ids=[c.chunk_id for c in batch],
-                embeddings=vectors[start:start + 1000].tolist(),
+                embeddings=vectors[start : start + 1000].tolist(),
                 documents=[c.text for c in batch],
-                metadatas=[{"title": c.title, "section": c.section, "url": c.url, "doc_id": c.doc_id}
-                           for c in batch],
+                metadatas=[
+                    {
+                        "title": c.title,
+                        "section": c.section,
+                        "url": c.url,
+                        "doc_id": c.doc_id,
+                    }
+                    for c in batch
+                ],
             )
 
     def query(self, text: str, k: int = config.TOP_K) -> list[Passage]:
         col = self.client.get_collection(COLLECTION)
-        res = col.query(query_embeddings=embed([text]).tolist(), n_results=k,
-                        include=["documents", "metadatas", "distances"])
+        res = col.query(
+            query_embeddings=embed([text]).tolist(),
+            n_results=k,
+            include=["documents", "metadatas", "distances"],
+        )
         return [
             Passage(cid, meta["title"], meta["section"], meta["url"], doc, 1.0 - dist)
-            for cid, doc, meta, dist in zip(res["ids"][0], res["documents"][0],
-                                            res["metadatas"][0], res["distances"][0])
+            for cid, doc, meta, dist in zip(
+                res["ids"][0],
+                res["documents"][0],
+                res["metadatas"][0],
+                res["distances"][0],
+            )
         ]
 
 
-def build_query(category: str, evidence: list[str], symptom_summary: str | None = None) -> str:
+def build_query(
+    category: str, evidence: list[str], symptom_summary: str | None = None
+) -> str:
     """Retrieval query = predicted category + its symptom evidence (+ optional free text)."""
     cat = CATEGORIES[category]
     q = f"{cat.title}. {cat.description}"
@@ -98,16 +120,28 @@ class RetrievalResult:
 
 
 class Retriever:
-    def __init__(self, store: VectorStore | None = None, k: int = config.TOP_K,
-                 threshold: float = config.RETRIEVAL_CONFIDENCE_THRESHOLD,
-                 rewriter: Callable[[str, str], str] | None = None):
+    def __init__(
+        self,
+        store: VectorStore | None = None,
+        k: int = config.TOP_K,
+        threshold: float = config.RETRIEVAL_CONFIDENCE_THRESHOLD,
+        rewriter: Callable[[str, str], str] | None = None,
+    ):
         self.store = store or VectorStore()
         self.k = k
         self.threshold = threshold
-        self.rewriter = rewriter  # optional LLM query rewriter: (query, category) -> query
+        self.rewriter = (
+            rewriter  # optional LLM query rewriter: (query, category) -> query
+        )
 
-    def retrieve(self, category: str, evidence: list[str], symptom_summary: str | None = None,
-                 alt_categories: list[str] | None = None, agentic: bool = True) -> RetrievalResult:
+    def retrieve(
+        self,
+        category: str,
+        evidence: list[str],
+        symptom_summary: str | None = None,
+        alt_categories: list[str] | None = None,
+        agentic: bool = True,
+    ) -> RetrievalResult:
         query = build_query(category, evidence, symptom_summary)
         passages = self.store.query(query, self.k)
         result = RetrievalResult(passages, [query])
@@ -123,16 +157,22 @@ class Retriever:
                 candidates.append(self.rewriter(query, category))
             except Exception as exc:  # fall back to the deterministic expansions
                 result.trace.append(f"LLM rewrite failed: {exc}")
-        candidates.append(f"{CATEGORIES[category].title}: {CATEGORIES[category].query_terms}")
+        candidates.append(
+            f"{CATEGORIES[category].title}: {CATEGORIES[category].query_terms}"
+        )
         for alt in alt_categories or []:
             if alt != category:
-                candidates.append(f"{CATEGORIES[alt].title}: {CATEGORIES[alt].query_terms}")
+                candidates.append(
+                    f"{CATEGORIES[alt].title}: {CATEGORIES[alt].query_terms}"
+                )
 
         pool = {p.chunk_id: p for p in passages}
         for q in candidates:
             hits = self.store.query(q, self.k)
             result.queries.append(q)
-            result.trace.append(f"reformulated query -> best cosine {max(h.score for h in hits):.3f}")
+            result.trace.append(
+                f"reformulated query -> best cosine {max(h.score for h in hits):.3f}"
+            )
             for h in hits:
                 if h.chunk_id not in pool or h.score > pool[h.chunk_id].score:
                     pool[h.chunk_id] = h

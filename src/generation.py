@@ -46,9 +46,11 @@ Say so if the evidence is weak or ambiguous, and list what to check to confirm.
 - Do not invent device names, commands or log lines that are not in the input."""
 
 REWRITE_SYSTEM = "You rewrite network-troubleshooting search queries. Reply with the rewritten query only."
-REWRITE_USER = ("This query retrieved weak matches from a corpus of RFCs, Wikipedia networking articles "
-                "and Linux/VyOS docs. Rewrite it as one short keyword-rich query (under 30 words) using "
-                "standard terminology (MIB objects, counters, protocols).\n\nQuery: {query}")
+REWRITE_USER = (
+    "This query retrieved weak matches from a corpus of RFCs, Wikipedia networking articles "
+    "and Linux/VyOS docs. Rewrite it as one short keyword-rich query (under 30 words) using "
+    "standard terminology (MIB objects, counters, protocols).\n\nQuery: {query}"
+)
 
 
 @dataclass
@@ -59,20 +61,31 @@ class Diagnosis:
 
 
 def format_passages(passages: list[Passage]) -> str:
-    return "\n\n".join(f"[{i}] {p.citation()}\n{p.text}" for i, p in enumerate(passages, start=1))
+    return "\n\n".join(
+        f"[{i}] {p.citation()}\n{p.text}" for i, p in enumerate(passages, start=1)
+    )
 
 
-def build_user_prompt(symptoms: str, category: str, ranked: list[tuple[str, float]],
-                      passages: list[Passage]) -> str:
-    cats = "; ".join(f"{CATEGORIES[k].title} (evidence score {v:.2f})" for k, v in ranked)
-    return (f"<telemetry>\n{symptoms}\n</telemetry>\n\n"
-            f"<suspected_category>{CATEGORIES[category].title}. Ranked candidates: {cats}</suspected_category>\n\n"
-            f"<passages>\n{format_passages(passages)}\n</passages>\n\n"
-            "Write the diagnosis. Put the passage number in brackets, e.g. [2], after every claim it "
-            "supports, and only recommend actions that the passages or the telemetry support.")
+def build_user_prompt(
+    symptoms: str,
+    category: str,
+    ranked: list[tuple[str, float]],
+    passages: list[Passage],
+) -> str:
+    cats = "; ".join(
+        f"{CATEGORIES[k].title} (evidence score {v:.2f})" for k, v in ranked
+    )
+    return (
+        f"<telemetry>\n{symptoms}\n</telemetry>\n\n"
+        f"<suspected_category>{CATEGORIES[category].title}. Ranked candidates: {cats}</suspected_category>\n\n"
+        f"<passages>\n{format_passages(passages)}\n</passages>\n\n"
+        "Write the diagnosis. Put the passage number in brackets, e.g. [2], after every claim it "
+        "supports, and only recommend actions that the passages or the telemetry support."
+    )
 
 
 # --------------------------------------------------------------------------- LLM backends
+
 
 class OllamaBackend:
     name = "ollama"
@@ -81,11 +94,22 @@ class OllamaBackend:
         self.model, self.url = model, url.rstrip("/")
 
     def _chat(self, system: str, user: str) -> str:
-        resp = requests.post(f"{self.url}/api/chat", timeout=600, json={
-            "model": self.model, "stream": False,
-            "options": {"temperature": config.GENERATION_TEMPERATURE, "seed": config.RANDOM_SEED},
-            "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
-        })
+        resp = requests.post(
+            f"{self.url}/api/chat",
+            timeout=600,
+            json={
+                "model": self.model,
+                "stream": False,
+                "options": {
+                    "temperature": config.GENERATION_TEMPERATURE,
+                    "seed": config.RANDOM_SEED,
+                },
+                "messages": [
+                    {"role": "system", "content": system},
+                    {"role": "user", "content": user},
+                ],
+            },
+        )
         resp.raise_for_status()
         return resp.json()["message"]["content"].strip()
 
@@ -108,7 +132,9 @@ def _load_hf(model_id: str):
     else:
         device, dtype = "cpu", torch.float32
     tok = AutoTokenizer.from_pretrained(model_id)
-    model = AutoModelForCausalLM.from_pretrained(model_id, dtype=dtype).to(device).eval()
+    model = (
+        AutoModelForCausalLM.from_pretrained(model_id, dtype=dtype).to(device).eval()
+    )
     return tok, model, device
 
 
@@ -117,7 +143,11 @@ class TransformersBackend:
 
     name = "transformers"
 
-    def __init__(self, model: str = config.HF_MODEL, max_new_tokens: int = config.GENERATION_MAX_TOKENS):
+    def __init__(
+        self,
+        model: str = config.HF_MODEL,
+        max_new_tokens: int = config.GENERATION_MAX_TOKENS,
+    ):
         self.model = model
         self.max_new_tokens = max_new_tokens
         self.tok, self.lm, self.device = _load_hf(model)
@@ -125,26 +155,41 @@ class TransformersBackend:
     def _chat(self, system: str, user: str, max_new_tokens: int | None = None) -> str:
         import torch
 
-        msgs = [{"role": "system", "content": system}, {"role": "user", "content": user}]
-        inputs = self.tok.apply_chat_template(msgs, add_generation_prompt=True, return_tensors="pt",
-                                              return_dict=True).to(self.device)
+        msgs = [
+            {"role": "system", "content": system},
+            {"role": "user", "content": user},
+        ]
+        inputs = self.tok.apply_chat_template(
+            msgs, add_generation_prompt=True, return_tensors="pt", return_dict=True
+        ).to(self.device)
         with torch.no_grad():
-            out = self.lm.generate(**inputs, max_new_tokens=max_new_tokens or self.max_new_tokens,
-                                   do_sample=False, repetition_penalty=1.05,
-                                   pad_token_id=self.tok.eos_token_id)
-        return self.tok.decode(out[0, inputs["input_ids"].shape[1]:], skip_special_tokens=True).strip()
+            out = self.lm.generate(
+                **inputs,
+                max_new_tokens=max_new_tokens or self.max_new_tokens,
+                do_sample=False,
+                repetition_penalty=1.05,
+                pad_token_id=self.tok.eos_token_id,
+            )
+        return self.tok.decode(
+            out[0, inputs["input_ids"].shape[1] :], skip_special_tokens=True
+        ).strip()
 
     def generate(self, system: str, user: str) -> str:
         return self._chat(system, user)
 
     def rewrite_query(self, query: str, category: str) -> str:
-        return self._chat(REWRITE_SYSTEM, REWRITE_USER.format(query=query), max_new_tokens=60)
+        return self._chat(
+            REWRITE_SYSTEM, REWRITE_USER.format(query=query), max_new_tokens=60
+        )
 
 
 # --------------------------------------------------------------------------- extractive baseline
 
-ACTION_CUES = re.compile(r"\b(check|verify|replace|configure|ensure|reset|disable|enable|inspect|"
-                         r"monitor|test|should|must|recommend|use|set|adjust|clean|reseat|upgrade)\b", re.I)
+ACTION_CUES = re.compile(
+    r"\b(check|verify|replace|configure|ensure|reset|disable|enable|inspect|"
+    r"monitor|test|should|must|recommend|use|set|adjust|clean|reseat|upgrade)\b",
+    re.IGNORECASE,
+)
 
 
 def split_sentences(text: str) -> list[str]:
@@ -158,8 +203,15 @@ class ExtractiveBackend:
     name = "extractive"
     model = "extractive"
 
-    def diagnose(self, symptoms: str, category: str, ranked, passages: list[Passage],
-                 n_explain: int = 3, n_actions: int = 4) -> str:
+    def diagnose(
+        self,
+        symptoms: str,
+        category: str,
+        ranked,
+        passages: list[Passage],
+        n_explain: int = 3,
+        n_actions: int = 4,
+    ) -> str:
         cat = CATEGORIES[category]
         sents, seen = [], set()
         for i, p in enumerate(passages, start=1):
@@ -169,9 +221,12 @@ class ExtractiveBackend:
                 if key not in seen and s[0].isupper():
                     seen.add(key)
                     sents.append((i, s))
-        lines = ["## Likely root cause",
-                 f"{cat.title}: {cat.description} (inferred from telemetry; detector output is fault / no fault).",
-                 "", "## Explanation"]
+        lines = [
+            "## Likely root cause",
+            f"{cat.title}: {cat.description} (inferred from telemetry; detector output is fault / no fault).",
+            "",
+            "## Explanation",
+        ]
         if not sents:
             return "\n".join(lines + ["No supporting passages were retrieved."])
         query = f"{cat.title}. {cat.description} {symptoms}"
@@ -196,8 +251,11 @@ class ExtractiveBackend:
                 lines.append(f"{n}. {sents[j][1]} [{sents[j][0]}]")
         if n == 0:
             lines.append("No actionable guidance found in the retrieved passages.")
-        lines += ["", "## Confidence and caveats",
-                  "Extractive mode: sentences are quoted from the cited passages without LLM synthesis."]
+        lines += [
+            "",
+            "## Confidence and caveats",
+            "Extractive mode: sentences are quoted from the cited passages without LLM synthesis.",
+        ]
         return "\n".join(lines)
 
 
@@ -225,14 +283,27 @@ def _hf_cached(model_id: str = config.HF_MODEL) -> bool:
 
 def get_backend(name: str = "auto"):
     if name == "auto":
-        name = "ollama" if _ollama_up() else "transformers" if _hf_cached() else "extractive"
-    return {"ollama": OllamaBackend, "transformers": TransformersBackend,
-            "extractive": ExtractiveBackend}[name]()
+        name = (
+            "ollama"
+            if _ollama_up()
+            else "transformers"
+            if _hf_cached()
+            else "extractive"
+        )
+    return {
+        "ollama": OllamaBackend,
+        "transformers": TransformersBackend,
+        "extractive": ExtractiveBackend,
+    }[name]()
 
 
-def generate(backend, symptoms: str, category: str, ranked, passages: list[Passage]) -> Diagnosis:
+def generate(
+    backend, symptoms: str, category: str, ranked, passages: list[Passage]
+) -> Diagnosis:
     if isinstance(backend, ExtractiveBackend):
         text = backend.diagnose(symptoms, category, ranked, passages)
     else:
-        text = backend.generate(SYSTEM_PROMPT, build_user_prompt(symptoms, category, ranked, passages))
+        text = backend.generate(
+            SYSTEM_PROMPT, build_user_prompt(symptoms, category, ranked, passages)
+        )
     return Diagnosis(text, backend.name, backend.model)

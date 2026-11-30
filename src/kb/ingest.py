@@ -11,11 +11,14 @@ from bs4 import BeautifulSoup
 
 from .. import config
 
-SKIP_SECTIONS = re.compile(r"^(see also|references|external links|further reading|notes|bibliography|"
-                           r"acknowledg|authors?'? address|full copyright|intellectual property|"
-                           r"table of contents|contents|copyright notice|status of this memo|security considerations|"
-                           r"iana considerations|normative references|informative references|"
-                           r"front matter|abstract|changes from|editor'?s'? address)", re.I)
+SKIP_SECTIONS = re.compile(
+    r"^(see also|references|external links|further reading|notes|bibliography|"
+    r"acknowledg|authors?'? address|full copyright|intellectual property|"
+    r"table of contents|contents|copyright notice|status of this memo|security considerations|"
+    r"iana considerations|normative references|informative references|"
+    r"front matter|abstract|changes from|editor'?s'? address)",
+    re.IGNORECASE,
+)
 SECTION_NUMBER = re.compile(r"^(\d+(\.\d+)*\.?|Appendix [A-Z]\.?)\s+")
 
 
@@ -42,14 +45,20 @@ BARE_HEADING = re.compile(r"^[A-Z][A-Za-z0-9 ,/()'-]{2,60}$")
 
 
 def _is_page_furniture(line: str) -> bool:
-    return bool(re.search(r"\[Page \d+\]\s*$", line)
-                or re.match(r"^RFC \d+\s{2,}.*\s{2,}\w+ \d{4}\s*$", line)
-                or re.match(r"^RFC \d+\s*$", line)                     # bare running header
-                or re.match(rf"^{MONTH_YEAR}\s*$", line))              # bare running header
+    return bool(
+        re.search(r"\[Page \d+\]\s*$", line)
+        or re.match(r"^RFC \d+\s{2,}.*\s{2,}\w+ \d{4}\s*$", line)
+        or re.match(r"^RFC \d+\s*$", line)  # bare running header
+        or re.match(rf"^{MONTH_YEAR}\s*$", line)
+    )  # bare running header
 
 
 def parse_rfc(text: str):
-    lines = [line.rstrip() for line in text.replace("\f", "\n").splitlines() if not _is_page_furniture(line)]
+    lines = [
+        line.rstrip()
+        for line in text.replace("\f", "\n").splitlines()
+        if not _is_page_furniture(line)
+    ]
     numbered = any(NUMBERED_HEADING.match(line) for line in lines)
     section, para = "Front matter", []
     for i, line in enumerate(lines + [""]):
@@ -77,7 +86,7 @@ def parse_wikipedia(text: str):
     section = "Introduction"
     for block in re.split(r"\n\s*\n|\n(?===)", text):
         block = block.strip()
-        m = re.match(r"^(=+)\s*(.+?)\s*\1\s*(.*)$", block, re.S)
+        m = re.match(r"^(=+)\s*(.+?)\s*\1\s*(.*)$", block, re.DOTALL)
         if m:
             section = m.group(2)
             block = m.group(3).strip()
@@ -112,6 +121,7 @@ def parse_pdf(path: Path):
 
 # --------------------------------------------------------------------------- chunking
 
+
 def _is_noise(paragraph: str) -> bool:
     dots = paragraph.count(".") / max(len(paragraph), 1)
     return dots > 0.25 or len(paragraph.split()) < 4
@@ -134,9 +144,16 @@ def embedder_token_count(text: str) -> int:
     return len(_tokenizer(text, add_special_tokens=False)["input_ids"])
 
 
-def chunk_document(doc_id: str, title: str, url: str, pairs,
-                   size: int = config.CHUNK_SIZE_WORDS, overlap: int = config.CHUNK_OVERLAP_WORDS,
-                   token_budget: int | None = None, count_tokens=None) -> list[Chunk]:
+def chunk_document(
+    doc_id: str,
+    title: str,
+    url: str,
+    pairs,
+    size: int = config.CHUNK_SIZE_WORDS,
+    overlap: int = config.CHUNK_OVERLAP_WORDS,
+    token_budget: int | None = None,
+    count_tokens=None,
+) -> list[Chunk]:
     """Pack paragraphs of the same section into ~``size``-word chunks with word overlap.
 
     With ``token_budget`` set, a chunk is also closed before its embedding text
@@ -156,14 +173,25 @@ def chunk_document(doc_id: str, title: str, url: str, pairs,
         return word_tokens[word]
 
     def budget() -> int:
-        return token_budget - count(f"{title} - {current or ''}:") if token_budget else 0
+        return (
+            token_budget - count(f"{title} - {current or ''}:") if token_budget else 0
+        )
 
     limit = budget()
 
     def flush():
         nonlocal buf, buf_tokens
         if buf and len(buf) >= 25:
-            chunks.append(Chunk(f"{doc_id}#{len(chunks)}", doc_id, title, current or "", url, " ".join(buf)))
+            chunks.append(
+                Chunk(
+                    f"{doc_id}#{len(chunks)}",
+                    doc_id,
+                    title,
+                    current or "",
+                    url,
+                    " ".join(buf),
+                )
+            )
         buf = buf[-overlap:] if len(buf) > overlap else []
         buf_tokens = sum(tokens_of(w) for w in buf) if token_budget else 0
 
@@ -200,9 +228,16 @@ def load_documents() -> list[Chunk]:
     manifest = json.loads(manifest_path.read_text()) if manifest_path.exists() else []
     for doc in manifest:
         raw = (config.KB_RAW_DIR / doc["file"]).read_text(encoding="utf-8")
-        parser = {"rfc": parse_rfc, "wikipedia": parse_wikipedia, "web": parse_html}[doc["kind"]]
-        chunks += chunk_document(doc["doc_id"], doc["title"], doc["url"], parser(raw),
-                                 token_budget=config.CHUNK_MAX_TOKENS)
+        parser = {"rfc": parse_rfc, "wikipedia": parse_wikipedia, "web": parse_html}[
+            doc["kind"]
+        ]
+        chunks += chunk_document(
+            doc["doc_id"],
+            doc["title"],
+            doc["url"],
+            parser(raw),
+            token_budget=config.CHUNK_MAX_TOKENS,
+        )
 
     for path in sorted(config.KB_LOCAL_DIR.glob("*")):
         suffix = path.suffix.lower()
@@ -215,8 +250,13 @@ def load_documents() -> list[Chunk]:
         else:
             continue
         doc_id = "local-" + re.sub(r"[^a-z0-9]+", "-", path.stem.lower()).strip("-")
-        chunks += chunk_document(doc_id, path.stem, path.resolve().as_uri(), pairs,
-                                 token_budget=config.CHUNK_MAX_TOKENS)
+        chunks += chunk_document(
+            doc_id,
+            path.stem,
+            path.resolve().as_uri(),
+            pairs,
+            token_budget=config.CHUNK_MAX_TOKENS,
+        )
     return chunks
 
 
@@ -226,7 +266,9 @@ def build_index(chunks: list[Chunk] | None = None) -> int:
 
     chunks = load_documents() if chunks is None else chunks
     if not chunks:
-        raise RuntimeError("No documents found - run `netdiag fetch-kb` or add files to data/kb/local")
+        raise RuntimeError(
+            "No documents found - run `netdiag fetch-kb` or add files to data/kb/local"
+        )
     config.KB_DIR.mkdir(parents=True, exist_ok=True)
     with config.KB_CHUNKS_PATH.open("w") as fh:
         for c in chunks:

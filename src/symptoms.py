@@ -12,7 +12,15 @@ from .data import ERROR_COLS, INTERFACES, STATUS_COLS, TRAFFIC_COLS
 from .taxonomy import CATEGORIES
 
 IF_NAMES = {"P": "port P", "EX": "external interface EX", "IN": "internal interface IN"}
-OPER_STATUS = {1: "up", 2: "down", 3: "testing", 4: "unknown", 5: "dormant", 6: "notPresent", 7: "lowerLayerDown"}
+OPER_STATUS = {
+    1: "up",
+    2: "down",
+    3: "testing",
+    4: "unknown",
+    5: "dormant",
+    6: "notPresent",
+    7: "lowerLayerDown",
+}
 
 
 def _ok(v) -> bool:
@@ -52,7 +60,9 @@ def score_categories(row: pd.Series) -> tuple[dict[str, float], dict[str, list[s
         v = row.get(col)
         if _ok(v) and v != 1:
             s["link_down"] = 1.0
-            ev["link_down"].append(f"{IF_NAMES[col.split('_')[0]]} ifOperStatus={OPER_STATUS.get(int(v), v)}")
+            ev["link_down"].append(
+                f"{IF_NAMES[col.split('_')[0]]} ifOperStatus={OPER_STATUS.get(int(v), v)}"
+            )
 
     loss = row.get("ICMP_loss")
     if _ok(loss) and loss > 0:
@@ -69,18 +79,24 @@ def score_categories(row: pd.Series) -> tuple[dict[str, float], dict[str, list[s
     drop = row.get("total_traffic__log_ratio")
     if _ok(drop) and drop < -1:
         s["traffic_loss"] = min(1.0, -drop / 3)
-        ev["traffic_loss"].append(f"total traffic {100 * (math.exp(drop) - 1):.0f}% vs 30-min baseline")
+        ev["traffic_loss"].append(
+            f"total traffic {100 * (math.exp(drop) - 1):.0f}% vs 30-min baseline"
+        )
     for col in ("fwd_ratio_ex_to_in", "fwd_ratio_in_to_ex"):
         v = row.get(col)
         if _ok(v) and abs(v) > 1.5:
             s["traffic_loss"] = max(s["traffic_loss"], min(1.0, abs(v) / 4))
-            ev["traffic_loss"].append(f"forwarding imbalance {col}={v:+.1f} (log ratio)")
+            ev["traffic_loss"].append(
+                f"forwarding imbalance {col}={v:+.1f} (log ratio)"
+            )
 
     for col in ("EX_Inbound_packets_with_errors", "IN_Inbound_packets_with_errors"):
         excess = row.get(f"{col}__excess")
         if _ok(excess) and excess > 3:
             s["interface_errors"] = max(s["interface_errors"], min(1.0, excess / 10))
-            ev["interface_errors"].append(f"{col}={row[col]:.0f} ({excess:+.1f} above baseline)")
+            ev["interface_errors"].append(
+                f"{col}={row[col]:.0f} ({excess:+.1f} above baseline)"
+            )
     for col in ERROR_COLS:
         v = row.get(col)
         if "discarded" in col and _ok(v) and v > 0:
@@ -94,7 +110,9 @@ def score_categories(row: pd.Series) -> tuple[dict[str, float], dict[str, list[s
         peak = max((row.get(f"{i}_{d}") or 0) for d in ("Bits_received", "Bits_sent"))
         if _ok(speed) and speed > 0 and _ok(peak) and peak / speed > 0.7:
             s["packet_discards"] = max(s["packet_discards"], min(1.0, peak / speed))
-            ev["packet_discards"].append(f"{IF_NAMES[i]} at {100 * peak / speed:.0f}% of line rate")
+            ev["packet_discards"].append(
+                f"{IF_NAMES[i]} at {100 * peak / speed:.0f}% of line rate"
+            )
 
     rtt = row.get("ICMP_response_time__ratio")
     if _ok(rtt) and rtt > 3:
@@ -105,8 +123,12 @@ def score_categories(row: pd.Series) -> tuple[dict[str, float], dict[str, list[s
     return s, ev
 
 
-def describe(row: pd.Series, scores: dict[str, float], evidence: dict[str, list[str]],
-             fault_probability: float | None = None) -> str:
+def describe(
+    row: pd.Series,
+    scores: dict[str, float],
+    evidence: dict[str, list[str]],
+    fault_probability: float | None = None,
+) -> str:
     """Natural-language symptom summary for one sample (the retrieval query body)."""
     when = pd.to_datetime(row["timestamp"], unit="s").strftime("%Y-%m-%d %H:%M UTC")
     parts = [f"Core switch {row['device']} at {when}."]
@@ -118,7 +140,9 @@ def describe(row: pd.Series, scores: dict[str, float], evidence: dict[str, list[
         v = row.get(f"{i}_Operational_status")
         state = OPER_STATUS.get(int(v), str(v)) if _ok(v) else "not reported"
         speed = row.get(f"{i}_Speed")
-        status.append(f"{IF_NAMES[i]} {state}" + (f" at {fmt_bps(speed)}" if _ok(speed) else ""))
+        status.append(
+            f"{IF_NAMES[i]} {state}" + (f" at {fmt_bps(speed)}" if _ok(speed) else "")
+        )
     parts.append("Interface status: " + "; ".join(status) + ".")
 
     traffic = []
@@ -130,9 +154,17 @@ def describe(row: pd.Series, scores: dict[str, float], evidence: dict[str, list[
         if _ok(base) and base > 0:
             txt += f" (baseline {fmt_bps(base)}, {100 * (v - base) / base:+.0f}%)"
         traffic.append(txt)
-    parts.append("Traffic: " + ("; ".join(traffic) if traffic else "counters not collected") + ".")
+    parts.append(
+        "Traffic: "
+        + ("; ".join(traffic) if traffic else "counters not collected")
+        + "."
+    )
 
-    errs = [f"{c.replace('_', ' ')} {row[c]:.0f}" for c in ERROR_COLS if _ok(row.get(c)) and row[c] > 0]
+    errs = [
+        f"{c.replace('_', ' ')} {row[c]:.0f}"
+        for c in ERROR_COLS
+        if _ok(row.get(c)) and row[c] > 0
+    ]
     parts.append("Errors/discards: " + ("; ".join(errs) if errs else "none") + ".")
 
     if _ok(row.get("ICMP_response_time")):
@@ -144,7 +176,11 @@ def describe(row: pd.Series, scores: dict[str, float], evidence: dict[str, list[
     else:
         parts.append("ICMP probe result not collected.")
     if _ok(row.get("Device_uptime")):
-        restart = " - uptime counter reset since previous poll" if row.get("uptime_reset") == 1 else ""
+        restart = (
+            " - uptime counter reset since previous poll"
+            if row.get("uptime_reset") == 1
+            else ""
+        )
         parts.append(f"Device uptime counter {row['Device_uptime']:.0f}{restart}.")
 
     ranked = sorted(scores.items(), key=lambda kv: -kv[1])
@@ -159,4 +195,6 @@ def describe(row: pd.Series, scores: dict[str, float], evidence: dict[str, list[
 
 def profile(row: pd.Series, fault_probability: float | None = None) -> SymptomProfile:
     scores, evidence = score_categories(row)
-    return SymptomProfile(scores, evidence, describe(row, scores, evidence, fault_probability))
+    return SymptomProfile(
+        scores, evidence, describe(row, scores, evidence, fault_probability)
+    )

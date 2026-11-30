@@ -1,0 +1,40 @@
+{
+  "agreement": {
+    "n_pairs": 60,
+    "n_queries": 12,
+    "accuracy": 0.6166666666666667,
+    "cohens_kappa": 0.24836601307189538,
+    "proxy_precision": 0.5555555555555556,
+    "proxy_recall": 0.7407407407407407
+  },
+  "summary": [
+    {
+      "source": "hand-written",
+      "labels": "judged",
+      "P@1": 0.667,
+      "P@k": 0.578,
+      "MRR": 0.759
+    },
+    {
+      "source": "hand-written",
+      "labels": "proxy",
+      "P@1": 0.889,
+      "P@k": 0.6,
+      "MRR": 0.926
+    },
+    {
+      "source": "sofi-test",
+      "labels": "judged",
+      "P@1": 0.0,
+      "P@k": 0.067,
+      "MRR": 0.067
+    },
+    {
+      "source": "sofi-test",
+      "labels": "proxy",
+      "P@1": 1.0,
+      "P@k": 0.6,
+      "MRR": 1.0
+    }
+  ]
+}

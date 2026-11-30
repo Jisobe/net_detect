@@ -1,0 +1,3572 @@
+[
+ {
+  "query_id": 0,
+  "source": "hand-written",
+  "category": "link_down",
+  "arm": "raw",
+  "query": "Switch interface shows operational status down while admin status is up",
+  "evidence": null,
+  "retrieved": [
+   "rfc2863#59",
+   "rfc2863#90",
+   "rfc2863#58",
+   "rfc2863#91",
+   "rfc2863#60",
+   "rfc2863#61",
+   "rfc3635#102",
+   "rfc2863#134",
+   "rfc3635#103",
+   "vyos-troubleshooting-monitoring#5"
+  ],
+  "keyword_relevant": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false,
+   true,
+   false,
+   false
+  ]
+ },
+ {
+  "query_id": 0,
+  "source": "hand-written",
+  "category": "link_down",
+  "arm": "structured",
+  "query": "Switch interface shows operational status down while admin status is up",
+  "evidence": null,
+  "retrieved": [
+   "rfc2863#58",
+   "rfc2863#59",
+   "rfc2863#134",
+   "rfc2863#60",
+   "rfc2863#90",
+   "rfc2863#61",
+   "rfc2863#64",
+   "rfc2863#91",
+   "wiki-network-monitoring#2",
+   "rfc2863#63"
+  ],
+  "keyword_relevant": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false,
+   true
+  ]
+ },
+ {
+  "query_id": 0,
+  "source": "hand-written",
+  "category": "link_down",
+  "arm": "structured+reformulation",
+  "query": "Switch interface shows operational status down while admin status is up",
+  "evidence": null,
+  "retrieved": [
+   "rfc2863#58",
+   "rfc2863#59",
+   "rfc2863#134",
+   "rfc2863#60",
+   "rfc2863#90",
+   "rfc2863#61",
+   "rfc2863#64",
+   "rfc2863#91",
+   "wiki-network-monitoring#2",
+   "rfc2863#63"
+  ],
+  "keyword_relevant": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false,
+   true
+  ]
+ },
+ {
+  "query_id": 1,
+  "source": "hand-written",
+  "category": "link_down",
+  "arm": "raw",
+  "query": "Uplink port went down, link light off, ifOperStatus lowerLayerDown",
+  "evidence": null,
+  "retrieved": [
+   "rfc2863#60",
+   "rfc1157#75",
+   "rfc2863#118",
+   "rfc2863#134",
+   "rfc2863#90",
+   "wiki-network-monitoring#2",
+   "vyos-troubleshooting-monitoring#5",
+   "rfc3635#39",
+   "rfc2863#66",
+   "rfc2863#52"
+  ],
+  "keyword_relevant": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   false,
+   false,
+   false,
+   true,
+   true
+  ]
+ },
+ {
+  "query_id": 1,
+  "source": "hand-written",
+  "category": "link_down",
+  "arm": "structured",
+  "query": "Uplink port went down, link light off, ifOperStatus lowerLayerDown",
+  "evidence": null,
+  "retrieved": [
+   "rfc2863#58",
+   "rfc2863#60",
+   "wiki-network-monitoring#2",
+   "rfc2863#59",
+   "rfc2863#134",
+   "rfc2863#90",
+   "rfc2863#91",
+   "rfc2863#61",
+   "rfc2863#66",
+   "rfc2863#64"
+  ],
+  "keyword_relevant": [
+   true,
+   true,
+   false,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ {
+  "query_id": 1,
+  "source": "hand-written",
+  "category": "link_down",
+  "arm": "structured+reformulation",
+  "query": "Uplink port went down, link light off, ifOperStatus lowerLayerDown",
+  "evidence": null,
+  "retrieved": [
+   "rfc2863#58",
+   "rfc2863#60",
+   "wiki-network-monitoring#2",
+   "rfc2863#59",
+   "rfc2863#134",
+   "rfc2863#90",
+   "rfc2863#91",
+   "rfc2863#61",
+   "rfc2863#66",
+   "rfc2863#64"
+  ],
+  "keyword_relevant": [
+   true,
+   true,
+   false,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ {
+  "query_id": 2,
+  "source": "hand-written",
+  "category": "link_down",
+  "arm": "raw",
+  "query": "Link flapping on core switch port, carrier transitions increasing",
+  "evidence": null,
+  "retrieved": [
+   "wiki-spanning-tree-protocol#8",
+   "wiki-spanning-tree-protocol#7",
+   "wiki-twisted-pair#19",
+   "wiki-link-aggregation#26",
+   "wiki-duplex-mismatch#8",
+   "wiki-jitter#1",
+   "wiki-spanning-tree-protocol#6",
+   "wiki-unidirectional-link-detection#0",
+   "wiki-bufferbloat#6",
+   "wiki-duplex-mismatch#7"
+  ],
+  "keyword_relevant": [
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "query_id": 2,
+  "source": "hand-written",
+  "category": "link_down",
+  "arm": "structured",
+  "query": "Link flapping on core switch port, carrier transitions increasing",
+  "evidence": null,
+  "retrieved": [
+   "rfc2863#58",
+   "rfc2863#66",
+   "rfc2863#64",
+   "rfc2863#60",
+   "rfc2863#134",
+   "rfc2863#59",
+   "wiki-network-monitoring#2",
+   "rfc2863#63",
+   "rfc1157#75",
+   "rfc2863#61"
+  ],
+  "keyword_relevant": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false,
+   true,
+   true,
+   true
+  ]
+ },
+ {
+  "query_id": 2,
+  "source": "hand-written",
+  "category": "link_down",
+  "arm": "structured+reformulation",
+  "query": "Link flapping on core switch port, carrier transitions increasing",
+  "evidence": null,
+  "retrieved": [
+   "rfc2863#58",
+   "rfc2863#66",
+   "rfc2863#64",
+   "rfc2863#60",
+   "rfc2863#134",
+   "rfc2863#59",
+   "wiki-network-monitoring#2",
+   "rfc2863#63",
+   "rfc1157#75",
+   "rfc2863#61"
+  ],
+  "keyword_relevant": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false,
+   true,
+   true,
+   true
+  ]
+ },
+ {
+  "query_id": 3,
+  "source": "hand-written",
+  "category": "device_unreachable",
+  "arm": "raw",
+  "query": "Core switch stopped answering ping and SNMP polls time out",
+  "evidence": null,
+  "retrieved": [
+   "rfc1157#61",
+   "rfc1157#62",
+   "rfc1157#63",
+   "rfc1157#60",
+   "rfc1157#59",
+   "rfc3418#40",
+   "rfc3418#19",
+   "rfc3418#2",
+   "rfc1157#74",
+   "rfc3418#15"
+  ],
+  "keyword_relevant": [
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   true,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "query_id": 3,
+  "source": "hand-written",
+  "category": "device_unreachable",
+  "arm": "structured",
+  "query": "Core switch stopped answering ping and SNMP polls time out",
+  "evidence": null,
+  "retrieved": [
+   "wiki-ping-networking-utility#4",
+   "rfc1157#75",
+   "rfc1157#61",
+   "wiki-simple-network-management-protocol#27",
+   "rfc6632#120",
+   "rfc7276#140",
+   "rfc1157#60",
+   "rfc1157#59",
+   "rfc1157#62",
+   "wiki-simple-network-management-protocol#7"
+  ],
+  "keyword_relevant": [
+   true,
+   false,
+   false,
+   false,
+   false,
+   true,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "query_id": 3,
+  "source": "hand-written",
+  "category": "device_unreachable",
+  "arm": "structured+reformulation",
+  "query": "Core switch stopped answering ping and SNMP polls time out",
+  "evidence": null,
+  "retrieved": [
+   "wiki-ping-networking-utility#4",
+   "rfc1157#61",
+   "rfc1157#60",
+   "rfc1157#62",
+   "rfc1157#59",
+   "rfc1157#70",
+   "rfc1157#63",
+   "rfc1157#53",
+   "rfc7276#140",
+   "rfc1157#65"
+  ],
+  "keyword_relevant": [
+   true,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   true,
+   false
+  ]
+ },
+ {
+  "query_id": 4,
+  "source": "hand-written",
+  "category": "device_unreachable",
+  "arm": "raw",
+  "query": "ICMP echo requests to the switch management address get no reply",
+  "evidence": null,
+  "retrieved": [
+   "wiki-ping-networking-utility#6",
+   "wiki-ping-networking-utility#8",
+   "rfc1213#79",
+   "rfc7276#40",
+   "wiki-ping-networking-utility#9",
+   "wiki-ping-networking-utility#4",
+   "wiki-ping-networking-utility#10",
+   "rfc1213#75",
+   "rfc7276#95",
+   "wiki-ping-networking-utility#5"
+  ],
+  "keyword_relevant": [
+   true,
+   false,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ {
+  "query_id": 4,
+  "source": "hand-written",
+  "category": "device_unreachable",
+  "arm": "structured",
+  "query": "ICMP echo requests to the switch management address get no reply",
+  "evidence": null,
+  "retrieved": [
+   "wiki-ping-networking-utility#4",
+   "rfc1157#75",
+   "rfc7276#140",
+   "wiki-simple-network-management-protocol#27",
+   "rfc1157#53",
+   "rfc1157#59",
+   "wiki-simple-network-management-protocol#7",
+   "rfc1157#60",
+   "rfc1157#61",
+   "rfc1157#57"
+  ],
+  "keyword_relevant": [
+   true,
+   false,
+   true,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "query_id": 4,
+  "source": "hand-written",
+  "category": "device_unreachable",
+  "arm": "structured+reformulation",
+  "query": "ICMP echo requests to the switch management address get no reply",
+  "evidence": null,
+  "retrieved": [
+   "wiki-ping-networking-utility#4",
+   "rfc1157#61",
+   "rfc1157#60",
+   "rfc1157#62",
+   "rfc1157#59",
+   "rfc1157#70",
+   "rfc1157#63",
+   "rfc1157#53",
+   "rfc7276#140",
+   "rfc1157#65"
+  ],
+  "keyword_relevant": [
+   true,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   true,
+   false
+  ]
+ },
+ {
+  "query_id": 5,
+  "source": "hand-written",
+  "category": "device_unreachable",
+  "arm": "raw",
+  "query": "Monitoring lost the device: SNMP agent unreachable, 100% packet loss",
+  "evidence": null,
+  "retrieved": [
+   "rfc1157#61",
+   "rfc3418#2",
+   "rfc1157#62",
+   "rfc1157#63",
+   "rfc1157#4",
+   "wiki-simple-network-management-protocol#8",
+   "rfc1157#59",
+   "rfc1157#60",
+   "rfc1157#13",
+   "rfc1157#53"
+  ],
+  "keyword_relevant": [
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "query_id": 5,
+  "source": "hand-written",
+  "category": "device_unreachable",
+  "arm": "structured",
+  "query": "Monitoring lost the device: SNMP agent unreachable, 100% packet loss",
+  "evidence": null,
+  "retrieved": [
+   "wiki-simple-network-management-protocol#27",
+   "rfc1157#75",
+   "wiki-ping-networking-utility#4",
+   "rfc1157#61",
+   "wiki-simple-network-management-protocol#7",
+   "rfc1157#53",
+   "rfc6632#120",
+   "wiki-packet-loss#9",
+   "rfc1157#59",
+   "rfc1157#60"
+  ],
+  "keyword_relevant": [
+   false,
+   false,
+   true,
+   false,
+   false,
+   false,
+   false,
+   true,
+   false,
+   false
+  ]
+ },
+ {
+  "query_id": 5,
+  "source": "hand-written",
+  "category": "device_unreachable",
+  "arm": "structured+reformulation",
+  "query": "Monitoring lost the device: SNMP agent unreachable, 100% packet loss",
+  "evidence": null,
+  "retrieved": [
+   "wiki-simple-network-management-protocol#27",
+   "rfc1157#75",
+   "wiki-ping-networking-utility#4",
+   "rfc1157#61",
+   "wiki-simple-network-management-protocol#7",
+   "rfc1157#53",
+   "rfc6632#120",
+   "wiki-packet-loss#9",
+   "rfc1157#59",
+   "rfc1157#60"
+  ],
+  "keyword_relevant": [
+   false,
+   false,
+   true,
+   false,
+   false,
+   false,
+   false,
+   true,
+   false,
+   false
+  ]
+ },
+ {
+  "query_id": 6,
+  "source": "hand-written",
+  "category": "device_restart",
+  "arm": "raw",
+  "query": "sysUpTime went back to zero, the switch rebooted unexpectedly",
+  "evidence": null,
+  "retrieved": [
+   "wiki-reboot-computing#7",
+   "wiki-reboot-computing#10",
+   "wiki-reboot-computing#8",
+   "wiki-reboot-computing#9",
+   "wiki-watchdog-timer#13",
+   "wiki-reboot-computing#5",
+   "wiki-watchdog-timer#11",
+   "wiki-reboot-computing#2",
+   "rfc2863#37",
+   "rfc5424#75"
+  ],
+  "keyword_relevant": [
+   false,
+   true,
+   false,
+   false,
+   true,
+   false,
+   false,
+   false,
+   true,
+   false
+  ]
+ },
+ {
+  "query_id": 6,
+  "source": "hand-written",
+  "category": "device_restart",
+  "arm": "structured",
+  "query": "sysUpTime went back to zero, the switch rebooted unexpectedly",
+  "evidence": null,
+  "retrieved": [
+   "wiki-reboot-computing#10",
+   "wiki-reboot-computing#7",
+   "wiki-reboot-computing#5",
+   "wiki-reboot-computing#6",
+   "wiki-reboot-computing#8",
+   "wiki-reboot-computing#9",
+   "wiki-watchdog-timer#13",
+   "wiki-reboot-computing#0",
+   "wiki-watchdog-timer#3",
+   "wiki-reboot-computing#2"
+  ],
+  "keyword_relevant": [
+   true,
+   false,
+   false,
+   false,
+   false,
+   false,
+   true,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "query_id": 6,
+  "source": "hand-written",
+  "category": "device_restart",
+  "arm": "structured+reformulation",
+  "query": "sysUpTime went back to zero, the switch rebooted unexpectedly",
+  "evidence": null,
+  "retrieved": [
+   "wiki-reboot-computing#10",
+   "wiki-reboot-computing#7",
+   "wiki-reboot-computing#5",
+   "wiki-reboot-computing#6",
+   "wiki-reboot-computing#8",
+   "wiki-reboot-computing#9",
+   "wiki-watchdog-timer#13",
+   "wiki-reboot-computing#0",
+   "wiki-watchdog-timer#3",
+   "wiki-reboot-computing#2"
+  ],
+  "keyword_relevant": [
+   true,
+   false,
+   false,
+   false,
+   false,
+   false,
+   true,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "query_id": 7,
+  "source": "hand-written",
+  "category": "device_restart",
+  "arm": "raw",
+  "query": "Device uptime reset and a coldStart trap was received",
+  "evidence": null,
+  "retrieved": [
+   "rfc1157#73",
+   "rfc1157#71",
+   "rfc1157#74",
+   "rfc3418#21",
+   "rfc3418#22",
+   "rfc3418#23",
+   "rfc3418#18",
+   "wiki-simple-network-management-protocol#7",
+   "rfc3418#42",
+   "rfc3418#19"
+  ],
+  "keyword_relevant": [
+   true,
+   true,
+   true,
+   false,
+   true,
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "query_id": 7,
+  "source": "hand-written",
+  "category": "device_restart",
+  "arm": "structured",
+  "query": "Device uptime reset and a coldStart trap was received",
+  "evidence": null,
+  "retrieved": [
+   "wiki-reboot-computing#10",
+   "wiki-reboot-computing#7",
+   "wiki-reboot-computing#5",
+   "wiki-reboot-computing#9",
+   "wiki-reboot-computing#6",
+   "wiki-reboot-computing#8",
+   "wiki-reboot-computing#0",
+   "wiki-reboot-computing#2",
+   "wiki-watchdog-timer#13",
+   "wiki-watchdog-timer#3"
+  ],
+  "keyword_relevant": [
+   true,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   true,
+   false
+  ]
+ },
+ {
+  "query_id": 7,
+  "source": "hand-written",
+  "category": "device_restart",
+  "arm": "structured+reformulation",
+  "query": "Device uptime reset and a coldStart trap was received",
+  "evidence": null,
+  "retrieved": [
+   "wiki-reboot-computing#10",
+   "wiki-reboot-computing#7",
+   "wiki-reboot-computing#5",
+   "wiki-reboot-computing#9",
+   "wiki-reboot-computing#6",
+   "wiki-reboot-computing#8",
+   "wiki-reboot-computing#0",
+   "wiki-reboot-computing#2",
+   "wiki-watchdog-timer#13",
+   "wiki-watchdog-timer#3"
+  ],
+  "keyword_relevant": [
+   true,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   true,
+   false
+  ]
+ },
+ {
+  "query_id": 8,
+  "source": "hand-written",
+  "category": "device_restart",
+  "arm": "raw",
+  "query": "Switch reloaded overnight, need to find out why it restarted",
+  "evidence": null,
+  "retrieved": [
+   "wiki-reboot-computing#7",
+   "wiki-reboot-computing#10",
+   "wiki-reboot-computing#6",
+   "wiki-reboot-computing#8",
+   "wiki-reboot-computing#5",
+   "wiki-reboot-computing#0",
+   "wiki-reboot-computing#9",
+   "wiki-reboot-computing#12",
+   "rfc2544#59",
+   "wiki-reboot-computing#1"
+  ],
+  "keyword_relevant": [
+   false,
+   true,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   true
+  ]
+ },
+ {
+  "query_id": 8,
+  "source": "hand-written",
+  "category": "device_restart",
+  "arm": "structured",
+  "query": "Switch reloaded overnight, need to find out why it restarted",
+  "evidence": null,
+  "retrieved": [
+   "wiki-reboot-computing#10",
+   "wiki-reboot-computing#7",
+   "wiki-reboot-computing#6",
+   "wiki-reboot-computing#5",
+   "wiki-reboot-computing#9",
+   "wiki-reboot-computing#8",
+   "wiki-watchdog-timer#13",
+   "wiki-reboot-computing#0",
+   "wiki-watchdog-timer#9",
+   "wiki-watchdog-timer#3"
+  ],
+  "keyword_relevant": [
+   true,
+   false,
+   false,
+   false,
+   false,
+   false,
+   true,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "query_id": 8,
+  "source": "hand-written",
+  "category": "device_restart",
+  "arm": "structured+reformulation",
+  "query": "Switch reloaded overnight, need to find out why it restarted",
+  "evidence": null,
+  "retrieved": [
+   "wiki-reboot-computing#10",
+   "wiki-reboot-computing#7",
+   "wiki-reboot-computing#6",
+   "wiki-reboot-computing#5",
+   "wiki-reboot-computing#9",
+   "wiki-reboot-computing#8",
+   "wiki-watchdog-timer#13",
+   "wiki-reboot-computing#0",
+   "wiki-watchdog-timer#9",
+   "wiki-watchdog-timer#3"
+  ],
+  "keyword_relevant": [
+   true,
+   false,
+   false,
+   false,
+   false,
+   false,
+   true,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "query_id": 9,
+  "source": "hand-written",
+  "category": "traffic_loss",
+  "arm": "raw",
+  "query": "Interfaces are up but traffic through the switch dropped to almost zero",
+  "evidence": null,
+  "retrieved": [
+   "vyos-troubleshooting-monitoring#5",
+   "vyos-troubleshooting-monitoring#1",
+   "vyos-troubleshooting-monitoring#2",
+   "rfc2863#60",
+   "vyos-troubleshooting-monitoring#4",
+   "linux-interface-statistics#8",
+   "rfc2863#59",
+   "rfc2863#58",
+   "rfc2863#91",
+   "wiki-packet-loss#3"
+  ],
+  "keyword_relevant": [
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   true
+  ]
+ },
+ {
+  "query_id": 9,
+  "source": "hand-written",
+  "category": "traffic_loss",
+  "arm": "structured",
+  "query": "Interfaces are up but traffic through the switch dropped to almost zero",
+  "evidence": null,
+  "retrieved": [
+   "wiki-packet-loss#3",
+   "wiki-packet-loss#5",
+   "wiki-network-congestion#20",
+   "wiki-duplex-mismatch#6",
+   "wiki-packet-loss#2",
+   "rfc2863#66",
+   "wiki-ethernet-flow-control#4",
+   "wiki-network-congestion#3",
+   "wiki-duplex-mismatch#3",
+   "wiki-bufferbloat#6"
+  ],
+  "keyword_relevant": [
+   true,
+   true,
+   true,
+   false,
+   true,
+   false,
+   false,
+   true,
+   false,
+   false
+  ]
+ },
+ {
+  "query_id": 9,
+  "source": "hand-written",
+  "category": "traffic_loss",
+  "arm": "structured+reformulation",
+  "query": "Interfaces are up but traffic through the switch dropped to almost zero",
+  "evidence": null,
+  "retrieved": [
+   "wiki-packet-loss#3",
+   "wiki-packet-loss#5",
+   "wiki-network-congestion#20",
+   "wiki-duplex-mismatch#6",
+   "wiki-packet-loss#2",
+   "rfc2863#66",
+   "wiki-ethernet-flow-control#4",
+   "wiki-network-congestion#3",
+   "wiki-duplex-mismatch#3",
+   "wiki-bufferbloat#6"
+  ],
+  "keyword_relevant": [
+   true,
+   true,
+   true,
+   false,
+   true,
+   false,
+   false,
+   true,
+   false,
+   false
+  ]
+ },
+ {
+  "query_id": 10,
+  "source": "hand-written",
+  "category": "traffic_loss",
+  "arm": "raw",
+  "query": "Packets are being black-holed, throughput collapsed with no errors",
+  "evidence": null,
+  "retrieved": [
+   "wiki-packet-loss#3",
+   "wiki-network-congestion#3",
+   "wiki-network-congestion#4",
+   "wiki-packet-loss#5",
+   "wiki-packet-loss#2",
+   "wiki-network-congestion#20",
+   "wiki-duplex-mismatch#3",
+   "wiki-ping-networking-utility#4",
+   "rfc7680#12",
+   "wiki-packet-loss#11"
+  ],
+  "keyword_relevant": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false,
+   false,
+   true,
+   true
+  ]
+ },
+ {
+  "query_id": 10,
+  "source": "hand-written",
+  "category": "traffic_loss",
+  "arm": "structured",
+  "query": "Packets are being black-holed, throughput collapsed with no errors",
+  "evidence": null,
+  "retrieved": [
+   "wiki-packet-loss#3",
+   "wiki-packet-loss#5",
+   "wiki-network-congestion#20",
+   "wiki-packet-loss#2",
+   "wiki-duplex-mismatch#6",
+   "wiki-network-congestion#3",
+   "wiki-duplex-mismatch#3",
+   "wiki-network-congestion#4",
+   "wiki-ethernet-flow-control#4",
+   "wiki-bufferbloat#0"
+  ],
+  "keyword_relevant": [
+   true,
+   true,
+   true,
+   true,
+   false,
+   true,
+   false,
+   true,
+   false,
+   false
+  ]
+ },
+ {
+  "query_id": 10,
+  "source": "hand-written",
+  "category": "traffic_loss",
+  "arm": "structured+reformulation",
+  "query": "Packets are being black-holed, throughput collapsed with no errors",
+  "evidence": null,
+  "retrieved": [
+   "wiki-packet-loss#3",
+   "wiki-packet-loss#5",
+   "wiki-network-congestion#20",
+   "wiki-packet-loss#2",
+   "wiki-duplex-mismatch#6",
+   "wiki-network-congestion#3",
+   "wiki-duplex-mismatch#3",
+   "wiki-network-congestion#4",
+   "wiki-ethernet-flow-control#4",
+   "wiki-bufferbloat#0"
+  ],
+  "keyword_relevant": [
+   true,
+   true,
+   true,
+   true,
+   false,
+   true,
+   false,
+   true,
+   false,
+   false
+  ]
+ },
+ {
+  "query_id": 11,
+  "source": "hand-written",
+  "category": "traffic_loss",
+  "arm": "raw",
+  "query": "Users lost connectivity although links are up; forwarding seems broken",
+  "evidence": null,
+  "retrieved": [
+   "rfc5880#104",
+   "rfc5424#75",
+   "rfc5880#0",
+   "vyos-troubleshooting-connectivity#5",
+   "vyos-troubleshooting-connectivity#4",
+   "rfc5880#7",
+   "wiki-network-congestion#4",
+   "rfc5880#84",
+   "rfc5880#107",
+   "rfc5880#6"
+  ],
+  "keyword_relevant": [
+   false,
+   true,
+   false,
+   false,
+   false,
+   false,
+   true,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "query_id": 11,
+  "source": "hand-written",
+  "category": "traffic_loss",
+  "arm": "structured",
+  "query": "Users lost connectivity although links are up; forwarding seems broken",
+  "evidence": null,
+  "retrieved": [
+   "wiki-packet-loss#3",
+   "wiki-packet-loss#5",
+   "wiki-network-congestion#20",
+   "wiki-duplex-mismatch#6",
+   "wiki-packet-loss#2",
+   "rfc2863#66",
+   "wiki-network-congestion#4",
+   "wiki-network-congestion#3",
+   "wiki-duplex-mismatch#3",
+   "wiki-bufferbloat#6"
+  ],
+  "keyword_relevant": [
+   true,
+   true,
+   true,
+   false,
+   true,
+   false,
+   true,
+   true,
+   false,
+   false
+  ]
+ },
+ {
+  "query_id": 11,
+  "source": "hand-written",
+  "category": "traffic_loss",
+  "arm": "structured+reformulation",
+  "query": "Users lost connectivity although links are up; forwarding seems broken",
+  "evidence": null,
+  "retrieved": [
+   "wiki-packet-loss#3",
+   "wiki-packet-loss#5",
+   "wiki-network-congestion#20",
+   "wiki-duplex-mismatch#6",
+   "wiki-packet-loss#2",
+   "rfc2863#66",
+   "wiki-network-congestion#4",
+   "wiki-network-congestion#3",
+   "wiki-duplex-mismatch#3",
+   "wiki-bufferbloat#6"
+  ],
+  "keyword_relevant": [
+   true,
+   true,
+   true,
+   false,
+   true,
+   false,
+   true,
+   true,
+   false,
+   false
+  ]
+ },
+ {
+  "query_id": 12,
+  "source": "hand-written",
+  "category": "interface_errors",
+  "arm": "raw",
+  "query": "Input errors and CRC errors increasing on a switch port",
+  "evidence": null,
+  "retrieved": [
+   "wiki-cyclic-redundancy-check#4",
+   "wiki-cyclic-redundancy-check#1",
+   "wiki-ethernet-frame#6",
+   "wiki-cyclic-redundancy-check#0",
+   "wiki-cyclic-redundancy-check#33",
+   "linux-interface-statistics#18",
+   "wiki-cyclic-redundancy-check#24",
+   "wiki-cyclic-redundancy-check#5",
+   "wiki-ethernet-frame#7",
+   "wiki-ethernet-frame#8"
+  ],
+  "keyword_relevant": [
+   false,
+   false,
+   true,
+   false,
+   false,
+   false,
+   false,
+   false,
+   true,
+   false
+  ]
+ },
+ {
+  "query_id": 12,
+  "source": "hand-written",
+  "category": "interface_errors",
+  "arm": "structured",
+  "query": "Input errors and CRC errors increasing on a switch port",
+  "evidence": null,
+  "retrieved": [
+   "wiki-duplex-mismatch#7",
+   "wiki-duplex-mismatch#6",
+   "linux-interface-statistics#23",
+   "wiki-duplex-mismatch#3",
+   "wiki-duplex-mismatch#8",
+   "linux-interface-statistics#26",
+   "wiki-autonegotiation#13",
+   "linux-interface-statistics#18",
+   "wiki-duplex-mismatch#0",
+   "rfc3635#85"
+  ],
+  "keyword_relevant": [
+   true,
+   true,
+   true,
+   false,
+   true,
+   false,
+   true,
+   false,
+   true,
+   false
+  ]
+ },
+ {
+  "query_id": 12,
+  "source": "hand-written",
+  "category": "interface_errors",
+  "arm": "structured+reformulation",
+  "query": "Input errors and CRC errors increasing on a switch port",
+  "evidence": null,
+  "retrieved": [
+   "wiki-duplex-mismatch#7",
+   "wiki-duplex-mismatch#6",
+   "linux-interface-statistics#23",
+   "wiki-duplex-mismatch#3",
+   "wiki-duplex-mismatch#8",
+   "linux-interface-statistics#26",
+   "wiki-autonegotiation#13",
+   "linux-interface-statistics#18",
+   "wiki-duplex-mismatch#0",
+   "rfc3635#85"
+  ],
+  "keyword_relevant": [
+   true,
+   true,
+   true,
+   false,
+   true,
+   false,
+   true,
+   false,
+   true,
+   false
+  ]
+ },
+ {
+  "query_id": 13,
+  "source": "hand-written",
+  "category": "interface_errors",
+  "arm": "raw",
+  "query": "FCS errors and late collisions suggest a duplex mismatch",
+  "evidence": null,
+  "retrieved": [
+   "wiki-autonegotiation#13",
+   "wiki-duplex-mismatch#4",
+   "wiki-autonegotiation#12",
+   "wiki-duplex-mismatch#3",
+   "wiki-duplex-mismatch#6",
+   "wiki-duplex-mismatch#7",
+   "wiki-duplex-mismatch#5",
+   "wiki-duplex-mismatch#0",
+   "wiki-duplex-mismatch#8",
+   "wiki-autonegotiation#2"
+  ],
+  "keyword_relevant": [
+   true,
+   true,
+   true,
+   false,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ {
+  "query_id": 13,
+  "source": "hand-written",
+  "category": "interface_errors",
+  "arm": "structured",
+  "query": "FCS errors and late collisions suggest a duplex mismatch",
+  "evidence": null,
+  "retrieved": [
+   "wiki-autonegotiation#13",
+   "wiki-duplex-mismatch#6",
+   "linux-interface-statistics#23",
+   "rfc3635#85",
+   "wiki-duplex-mismatch#7",
+   "wiki-duplex-mismatch#3",
+   "rfc3635#123",
+   "wiki-autonegotiation#12",
+   "rfc3635#122",
+   "rfc3635#115"
+  ],
+  "keyword_relevant": [
+   true,
+   true,
+   true,
+   false,
+   true,
+   false,
+   false,
+   true,
+   false,
+   false
+  ]
+ },
+ {
+  "query_id": 13,
+  "source": "hand-written",
+  "category": "interface_errors",
+  "arm": "structured+reformulation",
+  "query": "FCS errors and late collisions suggest a duplex mismatch",
+  "evidence": null,
+  "retrieved": [
+   "wiki-autonegotiation#13",
+   "wiki-duplex-mismatch#6",
+   "linux-interface-statistics#23",
+   "rfc3635#85",
+   "wiki-duplex-mismatch#7",
+   "wiki-duplex-mismatch#3",
+   "rfc3635#123",
+   "wiki-autonegotiation#12",
+   "rfc3635#122",
+   "rfc3635#115"
+  ],
+  "keyword_relevant": [
+   true,
+   true,
+   true,
+   false,
+   true,
+   false,
+   false,
+   true,
+   false,
+   false
+  ]
+ },
+ {
+  "query_id": 14,
+  "source": "hand-written",
+  "category": "interface_errors",
+  "arm": "raw",
+  "query": "Suspected bad cable: alignment errors and runts on the interface",
+  "evidence": null,
+  "retrieved": [
+   "wiki-twisted-pair#19",
+   "wiki-twisted-pair#18",
+   "wiki-duplex-mismatch#7",
+   "linux-interface-statistics#14",
+   "wiki-twisted-pair#10",
+   "wiki-duplex-mismatch#0",
+   "wiki-twisted-pair#11",
+   "wiki-twisted-pair#15",
+   "wiki-twisted-pair#14",
+   "wiki-twisted-pair#17"
+  ],
+  "keyword_relevant": [
+   false,
+   false,
+   true,
+   true,
+   false,
+   true,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "query_id": 14,
+  "source": "hand-written",
+  "category": "interface_errors",
+  "arm": "structured",
+  "query": "Suspected bad cable: alignment errors and runts on the interface",
+  "evidence": null,
+  "retrieved": [
+   "wiki-duplex-mismatch#7",
+   "wiki-duplex-mismatch#6",
+   "wiki-duplex-mismatch#3",
+   "wiki-autonegotiation#13",
+   "wiki-duplex-mismatch#0",
+   "linux-interface-statistics#23",
+   "wiki-duplex-mismatch#8",
+   "wiki-autonegotiation#12",
+   "rfc3635#85",
+   "linux-interface-statistics#26"
+  ],
+  "keyword_relevant": [
+   true,
+   true,
+   false,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false,
+   false
+  ]
+ },
+ {
+  "query_id": 14,
+  "source": "hand-written",
+  "category": "interface_errors",
+  "arm": "structured+reformulation",
+  "query": "Suspected bad cable: alignment errors and runts on the interface",
+  "evidence": null,
+  "retrieved": [
+   "wiki-duplex-mismatch#7",
+   "wiki-duplex-mismatch#6",
+   "wiki-duplex-mismatch#3",
+   "wiki-autonegotiation#13",
+   "wiki-duplex-mismatch#0",
+   "linux-interface-statistics#23",
+   "wiki-duplex-mismatch#8",
+   "wiki-autonegotiation#12",
+   "rfc3635#85",
+   "linux-interface-statistics#26"
+  ],
+  "keyword_relevant": [
+   true,
+   true,
+   false,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false,
+   false
+  ]
+ },
+ {
+  "query_id": 15,
+  "source": "hand-written",
+  "category": "packet_discards",
+  "arm": "raw",
+  "query": "Output discards rising on an uplink during peak hours",
+  "evidence": null,
+  "retrieved": [
+   "wiki-bufferbloat#5",
+   "wiki-bufferbloat#6",
+   "wiki-duplex-mismatch#6",
+   "wiki-network-monitoring#2",
+   "wiki-bufferbloat#3",
+   "rfc2863#118",
+   "rfc2863#66",
+   "rfc2544#59",
+   "linux-interface-statistics#23",
+   "rfc7680#32"
+  ],
+  "keyword_relevant": [
+   true,
+   true,
+   false,
+   false,
+   true,
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "query_id": 15,
+  "source": "hand-written",
+  "category": "packet_discards",
+  "arm": "structured",
+  "query": "Output discards rising on an uplink during peak hours",
+  "evidence": null,
+  "retrieved": [
+   "wiki-packet-loss#5",
+   "wiki-bufferbloat#0",
+   "wiki-bufferbloat#6",
+   "wiki-bufferbloat#5",
+   "wiki-bufferbloat#8",
+   "wiki-packet-loss#12",
+   "wiki-packet-loss#2",
+   "wiki-packet-loss#3",
+   "wiki-bufferbloat#3",
+   "wiki-bufferbloat#2"
+  ],
+  "keyword_relevant": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false,
+   true,
+   true
+  ]
+ },
+ {
+  "query_id": 15,
+  "source": "hand-written",
+  "category": "packet_discards",
+  "arm": "structured+reformulation",
+  "query": "Output discards rising on an uplink during peak hours",
+  "evidence": null,
+  "retrieved": [
+   "wiki-packet-loss#5",
+   "wiki-bufferbloat#0",
+   "wiki-bufferbloat#6",
+   "wiki-bufferbloat#5",
+   "wiki-bufferbloat#8",
+   "wiki-packet-loss#12",
+   "wiki-packet-loss#2",
+   "wiki-packet-loss#3",
+   "wiki-bufferbloat#3",
+   "wiki-bufferbloat#2"
+  ],
+  "keyword_relevant": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false,
+   true,
+   true
+  ]
+ },
+ {
+  "query_id": 16,
+  "source": "hand-written",
+  "category": "packet_discards",
+  "arm": "raw",
+  "query": "Interface utilization near line rate and packets are being dropped",
+  "evidence": null,
+  "retrieved": [
+   "wiki-packet-loss#12",
+   "wiki-packet-loss#5",
+   "wiki-packet-loss#3",
+   "wiki-packet-loss#2",
+   "wiki-network-congestion#4",
+   "linux-interface-statistics#26",
+   "linux-interface-statistics#19",
+   "wiki-bufferbloat#6",
+   "wiki-bufferbloat#0",
+   "wiki-bufferbloat#5"
+  ],
+  "keyword_relevant": [
+   true,
+   true,
+   false,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ {
+  "query_id": 16,
+  "source": "hand-written",
+  "category": "packet_discards",
+  "arm": "structured",
+  "query": "Interface utilization near line rate and packets are being dropped",
+  "evidence": null,
+  "retrieved": [
+   "wiki-packet-loss#5",
+   "wiki-packet-loss#2",
+   "wiki-bufferbloat#0",
+   "wiki-packet-loss#3",
+   "wiki-packet-loss#12",
+   "wiki-bufferbloat#6",
+   "wiki-network-congestion#4",
+   "wiki-network-congestion#12",
+   "wiki-bufferbloat#8",
+   "wiki-network-congestion#0"
+  ],
+  "keyword_relevant": [
+   true,
+   true,
+   true,
+   false,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ {
+  "query_id": 16,
+  "source": "hand-written",
+  "category": "packet_discards",
+  "arm": "structured+reformulation",
+  "query": "Interface utilization near line rate and packets are being dropped",
+  "evidence": null,
+  "retrieved": [
+   "wiki-packet-loss#5",
+   "wiki-packet-loss#2",
+   "wiki-bufferbloat#0",
+   "wiki-packet-loss#3",
+   "wiki-packet-loss#12",
+   "wiki-bufferbloat#6",
+   "wiki-network-congestion#4",
+   "wiki-network-congestion#12",
+   "wiki-bufferbloat#8",
+   "wiki-network-congestion#0"
+  ],
+  "keyword_relevant": [
+   true,
+   true,
+   true,
+   false,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ {
+  "query_id": 17,
+  "source": "hand-written",
+  "category": "packet_discards",
+  "arm": "raw",
+  "query": "Buffer overflow and queue drops on a congested link",
+  "evidence": null,
+  "retrieved": [
+   "wiki-bufferbloat#6",
+   "wiki-bufferbloat#5",
+   "wiki-packet-loss#12",
+   "wiki-bufferbloat#0",
+   "wiki-packet-loss#5",
+   "wiki-network-congestion#0",
+   "wiki-queueing-delay#3",
+   "wiki-bufferbloat#3",
+   "wiki-bufferbloat#2",
+   "wiki-ethernet-flow-control#4"
+  ],
+  "keyword_relevant": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ {
+  "query_id": 17,
+  "source": "hand-written",
+  "category": "packet_discards",
+  "arm": "structured",
+  "query": "Buffer overflow and queue drops on a congested link",
+  "evidence": null,
+  "retrieved": [
+   "wiki-packet-loss#5",
+   "wiki-bufferbloat#0",
+   "wiki-packet-loss#12",
+   "wiki-bufferbloat#6",
+   "wiki-packet-loss#2",
+   "wiki-packet-loss#3",
+   "wiki-bufferbloat#2",
+   "wiki-bufferbloat#7",
+   "wiki-network-congestion#12",
+   "wiki-network-congestion#0"
+  ],
+  "keyword_relevant": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   false,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ {
+  "query_id": 17,
+  "source": "hand-written",
+  "category": "packet_discards",
+  "arm": "structured+reformulation",
+  "query": "Buffer overflow and queue drops on a congested link",
+  "evidence": null,
+  "retrieved": [
+   "wiki-packet-loss#5",
+   "wiki-bufferbloat#0",
+   "wiki-packet-loss#12",
+   "wiki-bufferbloat#6",
+   "wiki-packet-loss#2",
+   "wiki-packet-loss#3",
+   "wiki-bufferbloat#2",
+   "wiki-bufferbloat#7",
+   "wiki-network-congestion#12",
+   "wiki-network-congestion#0"
+  ],
+  "keyword_relevant": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   false,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ {
+  "query_id": 18,
+  "source": "hand-written",
+  "category": "high_latency",
+  "arm": "raw",
+  "query": "Ping round-trip time to the switch increased tenfold",
+  "evidence": null,
+  "retrieved": [
+   "wiki-round-trip-delay#0",
+   "wiki-ping-networking-utility#3",
+   "rfc2681#16",
+   "wiki-ping-networking-utility#11",
+   "wiki-ping-networking-utility#0",
+   "rfc2151#20",
+   "wiki-network-performance#4",
+   "rfc2681#5",
+   "rfc2681#4",
+   "rfc2151#52"
+  ],
+  "keyword_relevant": [
+   true,
+   false,
+   true,
+   false,
+   false,
+   false,
+   true,
+   true,
+   true,
+   false
+  ]
+ },
+ {
+  "query_id": 18,
+  "source": "hand-written",
+  "category": "high_latency",
+  "arm": "structured",
+  "query": "Ping round-trip time to the switch increased tenfold",
+  "evidence": null,
+  "retrieved": [
+   "rfc2681#16",
+   "rfc2681#5",
+   "rfc2681#4",
+   "wiki-round-trip-delay#0",
+   "rfc2681#3",
+   "wiki-bufferbloat#1",
+   "rfc7679#7",
+   "rfc2681#24",
+   "rfc7680#8",
+   "wiki-network-performance#4"
+  ],
+  "keyword_relevant": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   false,
+   false,
+   false,
+   false,
+   true
+  ]
+ },
+ {
+  "query_id": 18,
+  "source": "hand-written",
+  "category": "high_latency",
+  "arm": "structured+reformulation",
+  "query": "Ping round-trip time to the switch increased tenfold",
+  "evidence": null,
+  "retrieved": [
+   "rfc2681#16",
+   "rfc2681#5",
+   "rfc2681#4",
+   "wiki-round-trip-delay#0",
+   "rfc2681#3",
+   "wiki-bufferbloat#1",
+   "rfc7679#7",
+   "rfc2681#24",
+   "rfc7680#8",
+   "wiki-network-performance#4"
+  ],
+  "keyword_relevant": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   false,
+   false,
+   false,
+   false,
+   true
+  ]
+ },
+ {
+  "query_id": 19,
+  "source": "hand-written",
+  "category": "high_latency",
+  "arm": "raw",
+  "query": "High latency and jitter across the core, queueing delay suspected",
+  "evidence": null,
+  "retrieved": [
+   "wiki-bufferbloat#0",
+   "wiki-bufferbloat#1",
+   "wiki-network-performance#5",
+   "wiki-jitter#1",
+   "wiki-network-performance#4",
+   "wiki-jitter#9",
+   "wiki-jitter#5",
+   "wiki-jitter#4",
+   "wiki-network-performance#8",
+   "wiki-bufferbloat#7"
+  ],
+  "keyword_relevant": [
+   true,
+   false,
+   false,
+   false,
+   true,
+   true,
+   false,
+   true,
+   true,
+   true
+  ]
+ },
+ {
+  "query_id": 19,
+  "source": "hand-written",
+  "category": "high_latency",
+  "arm": "structured",
+  "query": "High latency and jitter across the core, queueing delay suspected",
+  "evidence": null,
+  "retrieved": [
+   "rfc2681#16",
+   "rfc2681#4",
+   "wiki-bufferbloat#1",
+   "rfc2681#5",
+   "rfc7679#7",
+   "rfc7680#8",
+   "rfc2681#24",
+   "rfc2681#3",
+   "rfc2681#7",
+   "wiki-bufferbloat#0"
+  ],
+  "keyword_relevant": [
+   true,
+   true,
+   false,
+   true,
+   false,
+   false,
+   false,
+   true,
+   false,
+   true
+  ]
+ },
+ {
+  "query_id": 19,
+  "source": "hand-written",
+  "category": "high_latency",
+  "arm": "structured+reformulation",
+  "query": "High latency and jitter across the core, queueing delay suspected",
+  "evidence": null,
+  "retrieved": [
+   "rfc2681#16",
+   "rfc2681#4",
+   "wiki-bufferbloat#1",
+   "rfc2681#5",
+   "rfc7679#7",
+   "rfc7680#8",
+   "rfc2681#24",
+   "rfc2681#3",
+   "rfc2681#7",
+   "wiki-bufferbloat#0"
+  ],
+  "keyword_relevant": [
+   true,
+   true,
+   false,
+   true,
+   false,
+   false,
+   false,
+   true,
+   false,
+   true
+  ]
+ },
+ {
+  "query_id": 20,
+  "source": "hand-written",
+  "category": "high_latency",
+  "arm": "raw",
+  "query": "Response times degraded although there is no packet loss",
+  "evidence": null,
+  "retrieved": [
+   "wiki-packet-loss#6",
+   "wiki-packet-loss#3",
+   "rfc7680#18",
+   "wiki-duplex-mismatch#6",
+   "rfc7680#19",
+   "wiki-duplex-mismatch#3",
+   "rfc7679#33",
+   "rfc7680#17",
+   "rfc7680#16",
+   "rfc2681#31"
+  ],
+  "keyword_relevant": [
+   true,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "query_id": 20,
+  "source": "hand-written",
+  "category": "high_latency",
+  "arm": "structured",
+  "query": "Response times degraded although there is no packet loss",
+  "evidence": null,
+  "retrieved": [
+   "rfc2681#16",
+   "rfc2681#5",
+   "rfc2681#4",
+   "rfc2681#3",
+   "rfc2681#31",
+   "rfc2681#28",
+   "rfc7680#8",
+   "wiki-packet-loss#6",
+   "rfc2681#29",
+   "rfc7679#7"
+  ],
+  "keyword_relevant": [
+   true,
+   true,
+   true,
+   true,
+   false,
+   false,
+   false,
+   true,
+   false,
+   false
+  ]
+ },
+ {
+  "query_id": 20,
+  "source": "hand-written",
+  "category": "high_latency",
+  "arm": "structured+reformulation",
+  "query": "Response times degraded although there is no packet loss",
+  "evidence": null,
+  "retrieved": [
+   "rfc2681#16",
+   "rfc2681#5",
+   "rfc2681#4",
+   "rfc2681#3",
+   "rfc2681#31",
+   "rfc2681#28",
+   "rfc7680#8",
+   "wiki-packet-loss#6",
+   "rfc2681#29",
+   "rfc7679#7"
+  ],
+  "keyword_relevant": [
+   true,
+   true,
+   true,
+   true,
+   false,
+   false,
+   false,
+   true,
+   false,
+   false
+  ]
+ },
+ {
+  "query_id": 21,
+  "source": "sofi-test",
+  "category": "traffic_loss",
+  "arm": "raw",
+  "query": "Core switch CoreSwitch-I at 2019-06-28 16:30 UTC. Fault detector probability 0.60. Interface status: port P up; external interface EX up; internal interface IN up. Traffic: P Bits received 360 b/s (baseline 160 b/s, +125%); P Bits sent 384 b/s (baseline 216 b/s, +78%); EX Bits received 2.6 kb/s (baseline 42.5 kb/s, -94%); EX Bits sent 592 b/s (baseline 6.5 kb/s, -91%); IN Bits received 32 b/s (baseline 5.5 kb/s, -99%); IN Bits sent 600 b/s (baseline 41.7 kb/s, -99%). Errors/discards: none. ICMP probe result not collected. Device uptime counter 65493. Observed symptom pattern: Traffic loss with links up (black-holing). Evidence: total traffic -95% vs 30-min baseline; forwarding imbalance fwd_ratio_in_to_ex=+2.9 (log ratio).",
+  "evidence": [
+   "total traffic -95% vs 30-min baseline",
+   "forwarding imbalance fwd_ratio_in_to_ex=+2.9 (log ratio)"
+  ],
+  "retrieved": [
+   "rfc3635#121",
+   "linux-interface-statistics#23",
+   "linux-interface-statistics#26",
+   "linux-interface-statistics#25",
+   "rfc3635#86",
+   "rfc3635#123",
+   "rfc3635#76",
+   "linux-interface-statistics#19",
+   "linux-interface-statistics#20",
+   "rfc3635#117"
+  ],
+  "keyword_relevant": [
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "query_id": 21,
+  "source": "sofi-test",
+  "category": "traffic_loss",
+  "arm": "structured",
+  "query": "Core switch CoreSwitch-I at 2019-06-28 16:30 UTC. Fault detector probability 0.60. Interface status: port P up; external interface EX up; internal interface IN up. Traffic: P Bits received 360 b/s (baseline 160 b/s, +125%); P Bits sent 384 b/s (baseline 216 b/s, +78%); EX Bits received 2.6 kb/s (baseline 42.5 kb/s, -94%); EX Bits sent 592 b/s (baseline 6.5 kb/s, -91%); IN Bits received 32 b/s (baseline 5.5 kb/s, -99%); IN Bits sent 600 b/s (baseline 41.7 kb/s, -99%). Errors/discards: none. ICMP probe result not collected. Device uptime counter 65493. Observed symptom pattern: Traffic loss with links up (black-holing). Evidence: total traffic -95% vs 30-min baseline; forwarding imbalance fwd_ratio_in_to_ex=+2.9 (log ratio).",
+  "evidence": [
+   "total traffic -95% vs 30-min baseline",
+   "forwarding imbalance fwd_ratio_in_to_ex=+2.9 (log ratio)"
+  ],
+  "retrieved": [
+   "wiki-packet-loss#3",
+   "wiki-packet-loss#5",
+   "rfc2863#66",
+   "wiki-duplex-mismatch#6",
+   "wiki-network-congestion#3",
+   "wiki-network-congestion#20",
+   "wiki-network-congestion#4",
+   "wiki-ethernet-flow-control#4",
+   "wiki-packet-loss#2",
+   "rfc2863#58"
+  ],
+  "keyword_relevant": [
+   true,
+   true,
+   false,
+   false,
+   true,
+   true,
+   true,
+   false,
+   true,
+   false
+  ]
+ },
+ {
+  "query_id": 21,
+  "source": "sofi-test",
+  "category": "traffic_loss",
+  "arm": "structured+reformulation",
+  "query": "Core switch CoreSwitch-I at 2019-06-28 16:30 UTC. Fault detector probability 0.60. Interface status: port P up; external interface EX up; internal interface IN up. Traffic: P Bits received 360 b/s (baseline 160 b/s, +125%); P Bits sent 384 b/s (baseline 216 b/s, +78%); EX Bits received 2.6 kb/s (baseline 42.5 kb/s, -94%); EX Bits sent 592 b/s (baseline 6.5 kb/s, -91%); IN Bits received 32 b/s (baseline 5.5 kb/s, -99%); IN Bits sent 600 b/s (baseline 41.7 kb/s, -99%). Errors/discards: none. ICMP probe result not collected. Device uptime counter 65493. Observed symptom pattern: Traffic loss with links up (black-holing). Evidence: total traffic -95% vs 30-min baseline; forwarding imbalance fwd_ratio_in_to_ex=+2.9 (log ratio).",
+  "evidence": [
+   "total traffic -95% vs 30-min baseline",
+   "forwarding imbalance fwd_ratio_in_to_ex=+2.9 (log ratio)"
+  ],
+  "retrieved": [
+   "wiki-packet-loss#3",
+   "wiki-packet-loss#5",
+   "rfc2863#66",
+   "wiki-duplex-mismatch#6",
+   "wiki-network-congestion#3",
+   "wiki-network-congestion#20",
+   "wiki-network-congestion#4",
+   "wiki-ethernet-flow-control#4",
+   "wiki-packet-loss#2",
+   "rfc2863#58"
+  ],
+  "keyword_relevant": [
+   true,
+   true,
+   false,
+   false,
+   true,
+   true,
+   true,
+   false,
+   true,
+   false
+  ]
+ },
+ {
+  "query_id": 22,
+  "source": "sofi-test",
+  "category": "traffic_loss",
+  "arm": "raw",
+  "query": "Core switch CoreSwitch-I at 2019-06-28 16:33 UTC. Fault detector probability 0.75. Interface status: port P up; external interface EX up; internal interface IN up. Traffic: P Bits received 168 b/s (baseline 160 b/s, +5%); P Bits sent 216 b/s (baseline 216 b/s, +0%); EX Bits received 240 b/s (baseline 19.7 kb/s, -99%); EX Bits sent 336 b/s (baseline 6.5 kb/s, -95%); IN Bits received 0 b/s (baseline 5.5 kb/s, -100%); IN Bits sent 432 b/s (baseline 19.1 kb/s, -98%). Errors/discards: none. ICMP probe result not collected. Device uptime counter 65669. Observed symptom pattern: Traffic loss with links up (black-holing). Evidence: total traffic -97% vs 30-min baseline; forwarding imbalance fwd_ratio_in_to_ex=+5.8 (log ratio).",
+  "evidence": [
+   "total traffic -97% vs 30-min baseline",
+   "forwarding imbalance fwd_ratio_in_to_ex=+5.8 (log ratio)"
+  ],
+  "retrieved": [
+   "linux-interface-statistics#23",
+   "linux-interface-statistics#26",
+   "linux-interface-statistics#25",
+   "rfc3635#121",
+   "rfc3635#86",
+   "linux-interface-statistics#20",
+   "linux-interface-statistics#19",
+   "rfc3635#123",
+   "rfc3635#76",
+   "rfc3635#117"
+  ],
+  "keyword_relevant": [
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "query_id": 22,
+  "source": "sofi-test",
+  "category": "traffic_loss",
+  "arm": "structured",
+  "query": "Core switch CoreSwitch-I at 2019-06-28 16:33 UTC. Fault detector probability 0.75. Interface status: port P up; external interface EX up; internal interface IN up. Traffic: P Bits received 168 b/s (baseline 160 b/s, +5%); P Bits sent 216 b/s (baseline 216 b/s, +0%); EX Bits received 240 b/s (baseline 19.7 kb/s, -99%); EX Bits sent 336 b/s (baseline 6.5 kb/s, -95%); IN Bits received 0 b/s (baseline 5.5 kb/s, -100%); IN Bits sent 432 b/s (baseline 19.1 kb/s, -98%). Errors/discards: none. ICMP probe result not collected. Device uptime counter 65669. Observed symptom pattern: Traffic loss with links up (black-holing). Evidence: total traffic -97% vs 30-min baseline; forwarding imbalance fwd_ratio_in_to_ex=+5.8 (log ratio).",
+  "evidence": [
+   "total traffic -97% vs 30-min baseline",
+   "forwarding imbalance fwd_ratio_in_to_ex=+5.8 (log ratio)"
+  ],
+  "retrieved": [
+   "wiki-packet-loss#3",
+   "wiki-packet-loss#5",
+   "rfc2863#66",
+   "wiki-network-congestion#3",
+   "wiki-duplex-mismatch#6",
+   "wiki-network-congestion#20",
+   "wiki-network-congestion#4",
+   "wiki-ethernet-flow-control#4",
+   "wiki-packet-loss#2",
+   "rfc2863#58"
+  ],
+  "keyword_relevant": [
+   true,
+   true,
+   false,
+   true,
+   false,
+   true,
+   true,
+   false,
+   true,
+   false
+  ]
+ },
+ {
+  "query_id": 22,
+  "source": "sofi-test",
+  "category": "traffic_loss",
+  "arm": "structured+reformulation",
+  "query": "Core switch CoreSwitch-I at 2019-06-28 16:33 UTC. Fault detector probability 0.75. Interface status: port P up; external interface EX up; internal interface IN up. Traffic: P Bits received 168 b/s (baseline 160 b/s, +5%); P Bits sent 216 b/s (baseline 216 b/s, +0%); EX Bits received 240 b/s (baseline 19.7 kb/s, -99%); EX Bits sent 336 b/s (baseline 6.5 kb/s, -95%); IN Bits received 0 b/s (baseline 5.5 kb/s, -100%); IN Bits sent 432 b/s (baseline 19.1 kb/s, -98%). Errors/discards: none. ICMP probe result not collected. Device uptime counter 65669. Observed symptom pattern: Traffic loss with links up (black-holing). Evidence: total traffic -97% vs 30-min baseline; forwarding imbalance fwd_ratio_in_to_ex=+5.8 (log ratio).",
+  "evidence": [
+   "total traffic -97% vs 30-min baseline",
+   "forwarding imbalance fwd_ratio_in_to_ex=+5.8 (log ratio)"
+  ],
+  "retrieved": [
+   "wiki-packet-loss#3",
+   "wiki-packet-loss#5",
+   "rfc2863#66",
+   "wiki-network-congestion#3",
+   "wiki-duplex-mismatch#6",
+   "wiki-network-congestion#20",
+   "wiki-network-congestion#4",
+   "wiki-ethernet-flow-control#4",
+   "wiki-packet-loss#2",
+   "rfc2863#58"
+  ],
+  "keyword_relevant": [
+   true,
+   true,
+   false,
+   true,
+   false,
+   true,
+   true,
+   false,
+   true,
+   false
+  ]
+ },
+ {
+  "query_id": 23,
+  "source": "sofi-test",
+  "category": "traffic_loss",
+  "arm": "raw",
+  "query": "Core switch CoreSwitch-I at 2019-06-28 16:36 UTC. Fault detector probability 0.80. Interface status: port P up; external interface EX up; internal interface IN up. Traffic: P Bits received 160 b/s (baseline 160 b/s, +0%); P Bits sent 208 b/s (baseline 216 b/s, -4%); EX Bits received 128 b/s (baseline 1.8 kb/s, -93%); EX Bits sent 328 b/s (baseline 2.6 kb/s, -87%); IN Bits received 0 b/s (baseline 1.9 kb/s, -100%); IN Bits sent 416 b/s (baseline 1.2 kb/s, -64%). Errors/discards: none. ICMP probe result not collected. Device uptime counter 65844. Observed symptom pattern: Traffic loss with links up (black-holing). Evidence: total traffic -84% vs 30-min baseline; forwarding imbalance fwd_ratio_in_to_ex=+5.8 (log ratio).",
+  "evidence": [
+   "total traffic -84% vs 30-min baseline",
+   "forwarding imbalance fwd_ratio_in_to_ex=+5.8 (log ratio)"
+  ],
+  "retrieved": [
+   "linux-interface-statistics#23",
+   "linux-interface-statistics#26",
+   "linux-interface-statistics#25",
+   "rfc3635#121",
+   "rfc3635#86",
+   "rfc3635#123",
+   "linux-interface-statistics#19",
+   "linux-interface-statistics#20",
+   "rfc3635#76",
+   "rfc3635#117"
+  ],
+  "keyword_relevant": [
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "query_id": 23,
+  "source": "sofi-test",
+  "category": "traffic_loss",
+  "arm": "structured",
+  "query": "Core switch CoreSwitch-I at 2019-06-28 16:36 UTC. Fault detector probability 0.80. Interface status: port P up; external interface EX up; internal interface IN up. Traffic: P Bits received 160 b/s (baseline 160 b/s, +0%); P Bits sent 208 b/s (baseline 216 b/s, -4%); EX Bits received 128 b/s (baseline 1.8 kb/s, -93%); EX Bits sent 328 b/s (baseline 2.6 kb/s, -87%); IN Bits received 0 b/s (baseline 1.9 kb/s, -100%); IN Bits sent 416 b/s (baseline 1.2 kb/s, -64%). Errors/discards: none. ICMP probe result not collected. Device uptime counter 65844. Observed symptom pattern: Traffic loss with links up (black-holing). Evidence: total traffic -84% vs 30-min baseline; forwarding imbalance fwd_ratio_in_to_ex=+5.8 (log ratio).",
+  "evidence": [
+   "total traffic -84% vs 30-min baseline",
+   "forwarding imbalance fwd_ratio_in_to_ex=+5.8 (log ratio)"
+  ],
+  "retrieved": [
+   "wiki-packet-loss#3",
+   "wiki-packet-loss#5",
+   "wiki-network-congestion#3",
+   "wiki-duplex-mismatch#6",
+   "rfc2863#66",
+   "wiki-network-congestion#20",
+   "wiki-network-congestion#4",
+   "wiki-ethernet-flow-control#4",
+   "wiki-packet-loss#2",
+   "wiki-bufferbloat#6"
+  ],
+  "keyword_relevant": [
+   true,
+   true,
+   true,
+   false,
+   false,
+   true,
+   true,
+   false,
+   true,
+   false
+  ]
+ },
+ {
+  "query_id": 23,
+  "source": "sofi-test",
+  "category": "traffic_loss",
+  "arm": "structured+reformulation",
+  "query": "Core switch CoreSwitch-I at 2019-06-28 16:36 UTC. Fault detector probability 0.80. Interface status: port P up; external interface EX up; internal interface IN up. Traffic: P Bits received 160 b/s (baseline 160 b/s, +0%); P Bits sent 208 b/s (baseline 216 b/s, -4%); EX Bits received 128 b/s (baseline 1.8 kb/s, -93%); EX Bits sent 328 b/s (baseline 2.6 kb/s, -87%); IN Bits received 0 b/s (baseline 1.9 kb/s, -100%); IN Bits sent 416 b/s (baseline 1.2 kb/s, -64%). Errors/discards: none. ICMP probe result not collected. Device uptime counter 65844. Observed symptom pattern: Traffic loss with links up (black-holing). Evidence: total traffic -84% vs 30-min baseline; forwarding imbalance fwd_ratio_in_to_ex=+5.8 (log ratio).",
+  "evidence": [
+   "total traffic -84% vs 30-min baseline",
+   "forwarding imbalance fwd_ratio_in_to_ex=+5.8 (log ratio)"
+  ],
+  "retrieved": [
+   "wiki-packet-loss#3",
+   "wiki-packet-loss#5",
+   "wiki-network-congestion#3",
+   "wiki-duplex-mismatch#6",
+   "rfc2863#66",
+   "wiki-network-congestion#20",
+   "wiki-network-congestion#4",
+   "wiki-ethernet-flow-control#4",
+   "wiki-packet-loss#2",
+   "wiki-bufferbloat#6"
+  ],
+  "keyword_relevant": [
+   true,
+   true,
+   true,
+   false,
+   false,
+   true,
+   true,
+   false,
+   true,
+   false
+  ]
+ },
+ {
+  "query_id": 24,
+  "source": "sofi-test",
+  "category": "traffic_loss",
+  "arm": "raw",
+  "query": "Core switch CoreSwitch-I at 2019-06-28 16:39 UTC. Fault detector probability 0.78. Interface status: port P up; external interface EX up; internal interface IN up. Traffic: P Bits received 184 b/s (baseline 160 b/s, +15%); P Bits sent 232 b/s (baseline 216 b/s, +7%); EX Bits received 192 b/s (baseline 912 b/s, -79%); EX Bits sent 328 b/s (baseline 2.0 kb/s, -83%); IN Bits received 0 b/s (baseline 1.5 kb/s, -100%); IN Bits sent 432 b/s (baseline 876 b/s, -51%). Errors/discards: none. ICMP probe result not collected. Device uptime counter 66020. Observed symptom pattern: Traffic loss with links up (black-holing). Evidence: total traffic -76% vs 30-min baseline; forwarding imbalance fwd_ratio_in_to_ex=+5.8 (log ratio).",
+  "evidence": [
+   "total traffic -76% vs 30-min baseline",
+   "forwarding imbalance fwd_ratio_in_to_ex=+5.8 (log ratio)"
+  ],
+  "retrieved": [
+   "linux-interface-statistics#26",
+   "linux-interface-statistics#23",
+   "rfc3635#121",
+   "linux-interface-statistics#25",
+   "rfc3635#86",
+   "linux-interface-statistics#19",
+   "rfc3635#76",
+   "linux-interface-statistics#20",
+   "rfc3635#123",
+   "rfc3635#117"
+  ],
+  "keyword_relevant": [
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "query_id": 24,
+  "source": "sofi-test",
+  "category": "traffic_loss",
+  "arm": "structured",
+  "query": "Core switch CoreSwitch-I at 2019-06-28 16:39 UTC. Fault detector probability 0.78. Interface status: port P up; external interface EX up; internal interface IN up. Traffic: P Bits received 184 b/s (baseline 160 b/s, +15%); P Bits sent 232 b/s (baseline 216 b/s, +7%); EX Bits received 192 b/s (baseline 912 b/s, -79%); EX Bits sent 328 b/s (baseline 2.0 kb/s, -83%); IN Bits received 0 b/s (baseline 1.5 kb/s, -100%); IN Bits sent 432 b/s (baseline 876 b/s, -51%). Errors/discards: none. ICMP probe result not collected. Device uptime counter 66020. Observed symptom pattern: Traffic loss with links up (black-holing). Evidence: total traffic -76% vs 30-min baseline; forwarding imbalance fwd_ratio_in_to_ex=+5.8 (log ratio).",
+  "evidence": [
+   "total traffic -76% vs 30-min baseline",
+   "forwarding imbalance fwd_ratio_in_to_ex=+5.8 (log ratio)"
+  ],
+  "retrieved": [
+   "wiki-packet-loss#3",
+   "wiki-packet-loss#5",
+   "wiki-network-congestion#3",
+   "wiki-duplex-mismatch#6",
+   "rfc2863#66",
+   "wiki-network-congestion#20",
+   "wiki-network-congestion#4",
+   "wiki-ethernet-flow-control#4",
+   "wiki-packet-loss#2",
+   "wiki-bufferbloat#6"
+  ],
+  "keyword_relevant": [
+   true,
+   true,
+   true,
+   false,
+   false,
+   true,
+   true,
+   false,
+   true,
+   false
+  ]
+ },
+ {
+  "query_id": 24,
+  "source": "sofi-test",
+  "category": "traffic_loss",
+  "arm": "structured+reformulation",
+  "query": "Core switch CoreSwitch-I at 2019-06-28 16:39 UTC. Fault detector probability 0.78. Interface status: port P up; external interface EX up; internal interface IN up. Traffic: P Bits received 184 b/s (baseline 160 b/s, +15%); P Bits sent 232 b/s (baseline 216 b/s, +7%); EX Bits received 192 b/s (baseline 912 b/s, -79%); EX Bits sent 328 b/s (baseline 2.0 kb/s, -83%); IN Bits received 0 b/s (baseline 1.5 kb/s, -100%); IN Bits sent 432 b/s (baseline 876 b/s, -51%). Errors/discards: none. ICMP probe result not collected. Device uptime counter 66020. Observed symptom pattern: Traffic loss with links up (black-holing). Evidence: total traffic -76% vs 30-min baseline; forwarding imbalance fwd_ratio_in_to_ex=+5.8 (log ratio).",
+  "evidence": [
+   "total traffic -76% vs 30-min baseline",
+   "forwarding imbalance fwd_ratio_in_to_ex=+5.8 (log ratio)"
+  ],
+  "retrieved": [
+   "wiki-packet-loss#3",
+   "wiki-packet-loss#5",
+   "wiki-network-congestion#3",
+   "wiki-duplex-mismatch#6",
+   "rfc2863#66",
+   "wiki-network-congestion#20",
+   "wiki-network-congestion#4",
+   "wiki-ethernet-flow-control#4",
+   "wiki-packet-loss#2",
+   "wiki-bufferbloat#6"
+  ],
+  "keyword_relevant": [
+   true,
+   true,
+   true,
+   false,
+   false,
+   true,
+   true,
+   false,
+   true,
+   false
+  ]
+ },
+ {
+  "query_id": 25,
+  "source": "sofi-test",
+  "category": "traffic_loss",
+  "arm": "raw",
+  "query": "Core switch CoreSwitch-I at 2019-06-28 16:42 UTC. Fault detector probability 0.80. Interface status: port P up; external interface EX up; internal interface IN up. Traffic: P Bits received 160 b/s (baseline 164 b/s, -2%); P Bits sent 208 b/s (baseline 216 b/s, -4%); EX Bits received 208 b/s (baseline 776 b/s, -73%); EX Bits sent 352 b/s (baseline 1.8 kb/s, -81%); IN Bits received 0 b/s (baseline 1.3 kb/s, -100%); IN Bits sent 400 b/s (baseline 696 b/s, -43%). Errors/discards: none. ICMP probe result not collected. Device uptime counter 66196. Observed symptom pattern: Traffic loss with links up (black-holing). Evidence: total traffic -74% vs 30-min baseline; forwarding imbalance fwd_ratio_in_to_ex=+5.9 (log ratio).",
+  "evidence": [
+   "total traffic -74% vs 30-min baseline",
+   "forwarding imbalance fwd_ratio_in_to_ex=+5.9 (log ratio)"
+  ],
+  "retrieved": [
+   "rfc3635#121",
+   "linux-interface-statistics#26",
+   "linux-interface-statistics#23",
+   "rfc3635#86",
+   "linux-interface-statistics#25",
+   "rfc3635#123",
+   "rfc3635#76",
+   "linux-interface-statistics#19",
+   "linux-interface-statistics#20",
+   "rfc3635#117"
+  ],
+  "keyword_relevant": [
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "query_id": 25,
+  "source": "sofi-test",
+  "category": "traffic_loss",
+  "arm": "structured",
+  "query": "Core switch CoreSwitch-I at 2019-06-28 16:42 UTC. Fault detector probability 0.80. Interface status: port P up; external interface EX up; internal interface IN up. Traffic: P Bits received 160 b/s (baseline 164 b/s, -2%); P Bits sent 208 b/s (baseline 216 b/s, -4%); EX Bits received 208 b/s (baseline 776 b/s, -73%); EX Bits sent 352 b/s (baseline 1.8 kb/s, -81%); IN Bits received 0 b/s (baseline 1.3 kb/s, -100%); IN Bits sent 400 b/s (baseline 696 b/s, -43%). Errors/discards: none. ICMP probe result not collected. Device uptime counter 66196. Observed symptom pattern: Traffic loss with links up (black-holing). Evidence: total traffic -74% vs 30-min baseline; forwarding imbalance fwd_ratio_in_to_ex=+5.9 (log ratio).",
+  "evidence": [
+   "total traffic -74% vs 30-min baseline",
+   "forwarding imbalance fwd_ratio_in_to_ex=+5.9 (log ratio)"
+  ],
+  "retrieved": [
+   "wiki-packet-loss#3",
+   "wiki-packet-loss#5",
+   "wiki-network-congestion#3",
+   "wiki-duplex-mismatch#6",
+   "rfc2863#66",
+   "wiki-network-congestion#20",
+   "wiki-network-congestion#4",
+   "wiki-ethernet-flow-control#4",
+   "wiki-packet-loss#2",
+   "wiki-bufferbloat#6"
+  ],
+  "keyword_relevant": [
+   true,
+   true,
+   true,
+   false,
+   false,
+   true,
+   true,
+   false,
+   true,
+   false
+  ]
+ },
+ {
+  "query_id": 25,
+  "source": "sofi-test",
+  "category": "traffic_loss",
+  "arm": "structured+reformulation",
+  "query": "Core switch CoreSwitch-I at 2019-06-28 16:42 UTC. Fault detector probability 0.80. Interface status: port P up; external interface EX up; internal interface IN up. Traffic: P Bits received 160 b/s (baseline 164 b/s, -2%); P Bits sent 208 b/s (baseline 216 b/s, -4%); EX Bits received 208 b/s (baseline 776 b/s, -73%); EX Bits sent 352 b/s (baseline 1.8 kb/s, -81%); IN Bits received 0 b/s (baseline 1.3 kb/s, -100%); IN Bits sent 400 b/s (baseline 696 b/s, -43%). Errors/discards: none. ICMP probe result not collected. Device uptime counter 66196. Observed symptom pattern: Traffic loss with links up (black-holing). Evidence: total traffic -74% vs 30-min baseline; forwarding imbalance fwd_ratio_in_to_ex=+5.9 (log ratio).",
+  "evidence": [
+   "total traffic -74% vs 30-min baseline",
+   "forwarding imbalance fwd_ratio_in_to_ex=+5.9 (log ratio)"
+  ],
+  "retrieved": [
+   "wiki-packet-loss#3",
+   "wiki-packet-loss#5",
+   "wiki-network-congestion#3",
+   "wiki-duplex-mismatch#6",
+   "rfc2863#66",
+   "wiki-network-congestion#20",
+   "wiki-network-congestion#4",
+   "wiki-ethernet-flow-control#4",
+   "wiki-packet-loss#2",
+   "wiki-bufferbloat#6"
+  ],
+  "keyword_relevant": [
+   true,
+   true,
+   true,
+   false,
+   false,
+   true,
+   true,
+   false,
+   true,
+   false
+  ]
+ },
+ {
+  "query_id": 26,
+  "source": "sofi-test",
+  "category": "traffic_loss",
+  "arm": "raw",
+  "query": "Core switch CoreSwitch-I at 2019-06-28 22:42 UTC. Fault detector probability 0.43. Interface status: port P up; external interface EX up; internal interface IN up. Traffic: P Bits received 176 b/s (baseline 160 b/s, +10%); P Bits sent 216 b/s (baseline 208 b/s, +4%); EX Bits received 512 b/s (baseline 1.9 kb/s, -72%); EX Bits sent 840 b/s (baseline 6.1 kb/s, -86%); IN Bits received 472 b/s (baseline 5.5 kb/s, -91%); IN Bits sent 760 b/s (baseline 2.1 kb/s, -63%). Errors/discards: none. ICMP probe result not collected. Device uptime counter 86228. Observed symptom pattern: Traffic loss with links up (black-holing). Evidence: total traffic -81% vs 30-min baseline.",
+  "evidence": [
+   "total traffic -81% vs 30-min baseline"
+  ],
+  "retrieved": [
+   "linux-interface-statistics#23",
+   "linux-interface-statistics#26",
+   "rfc3635#121",
+   "linux-interface-statistics#25",
+   "rfc3635#86",
+   "rfc3635#76",
+   "linux-interface-statistics#19",
+   "rfc3635#123",
+   "linux-interface-statistics#20",
+   "rfc3635#117"
+  ],
+  "keyword_relevant": [
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "query_id": 26,
+  "source": "sofi-test",
+  "category": "traffic_loss",
+  "arm": "structured",
+  "query": "Core switch CoreSwitch-I at 2019-06-28 22:42 UTC. Fault detector probability 0.43. Interface status: port P up; external interface EX up; internal interface IN up. Traffic: P Bits received 176 b/s (baseline 160 b/s, +10%); P Bits sent 216 b/s (baseline 208 b/s, +4%); EX Bits received 512 b/s (baseline 1.9 kb/s, -72%); EX Bits sent 840 b/s (baseline 6.1 kb/s, -86%); IN Bits received 472 b/s (baseline 5.5 kb/s, -91%); IN Bits sent 760 b/s (baseline 2.1 kb/s, -63%). Errors/discards: none. ICMP probe result not collected. Device uptime counter 86228. Observed symptom pattern: Traffic loss with links up (black-holing). Evidence: total traffic -81% vs 30-min baseline.",
+  "evidence": [
+   "total traffic -81% vs 30-min baseline"
+  ],
+  "retrieved": [
+   "wiki-packet-loss#3",
+   "wiki-packet-loss#5",
+   "wiki-duplex-mismatch#6",
+   "wiki-network-congestion#20",
+   "wiki-ethernet-flow-control#4",
+   "wiki-packet-loss#2",
+   "wiki-network-congestion#3",
+   "wiki-bufferbloat#6",
+   "wiki-packet-loss#12",
+   "rfc2863#66"
+  ],
+  "keyword_relevant": [
+   true,
+   true,
+   false,
+   true,
+   false,
+   true,
+   true,
+   false,
+   true,
+   false
+  ]
+ },
+ {
+  "query_id": 26,
+  "source": "sofi-test",
+  "category": "traffic_loss",
+  "arm": "structured+reformulation",
+  "query": "Core switch CoreSwitch-I at 2019-06-28 22:42 UTC. Fault detector probability 0.43. Interface status: port P up; external interface EX up; internal interface IN up. Traffic: P Bits received 176 b/s (baseline 160 b/s, +10%); P Bits sent 216 b/s (baseline 208 b/s, +4%); EX Bits received 512 b/s (baseline 1.9 kb/s, -72%); EX Bits sent 840 b/s (baseline 6.1 kb/s, -86%); IN Bits received 472 b/s (baseline 5.5 kb/s, -91%); IN Bits sent 760 b/s (baseline 2.1 kb/s, -63%). Errors/discards: none. ICMP probe result not collected. Device uptime counter 86228. Observed symptom pattern: Traffic loss with links up (black-holing). Evidence: total traffic -81% vs 30-min baseline.",
+  "evidence": [
+   "total traffic -81% vs 30-min baseline"
+  ],
+  "retrieved": [
+   "wiki-packet-loss#3",
+   "wiki-packet-loss#5",
+   "wiki-duplex-mismatch#6",
+   "wiki-network-congestion#20",
+   "wiki-ethernet-flow-control#4",
+   "wiki-packet-loss#2",
+   "wiki-network-congestion#3",
+   "wiki-bufferbloat#6",
+   "wiki-packet-loss#12",
+   "rfc2863#66"
+  ],
+  "keyword_relevant": [
+   true,
+   true,
+   false,
+   true,
+   false,
+   true,
+   true,
+   false,
+   true,
+   false
+  ]
+ },
+ {
+  "query_id": 27,
+  "source": "sofi-test",
+  "category": "traffic_loss",
+  "arm": "raw",
+  "query": "Core switch CoreSwitch-I at 2019-06-28 22:45 UTC. Fault detector probability 0.81. Interface status: port P up; external interface EX up; internal interface IN up. Traffic: P Bits received 168 b/s (baseline 160 b/s, +5%); P Bits sent 240 b/s (baseline 208 b/s, +15%); EX Bits received 400 b/s (baseline 1.8 kb/s, -78%); EX Bits sent 728 b/s (baseline 5.7 kb/s, -87%); IN Bits received 448 b/s (baseline 5.0 kb/s, -91%); IN Bits sent 640 b/s (baseline 2.0 kb/s, -68%). Errors/discards: none. ICMP probe result not collected. Device uptime counter 86403. Observed symptom pattern: Traffic loss with links up (black-holing). Evidence: total traffic -82% vs 30-min baseline.",
+  "evidence": [
+   "total traffic -82% vs 30-min baseline"
+  ],
+  "retrieved": [
+   "rfc3635#121",
+   "linux-interface-statistics#23",
+   "linux-interface-statistics#26",
+   "linux-interface-statistics#25",
+   "rfc3635#86",
+   "rfc3635#76",
+   "rfc3635#123",
+   "rfc3635#117",
+   "linux-interface-statistics#20",
+   "linux-interface-statistics#19"
+  ],
+  "keyword_relevant": [
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "query_id": 27,
+  "source": "sofi-test",
+  "category": "traffic_loss",
+  "arm": "structured",
+  "query": "Core switch CoreSwitch-I at 2019-06-28 22:45 UTC. Fault detector probability 0.81. Interface status: port P up; external interface EX up; internal interface IN up. Traffic: P Bits received 168 b/s (baseline 160 b/s, +5%); P Bits sent 240 b/s (baseline 208 b/s, +15%); EX Bits received 400 b/s (baseline 1.8 kb/s, -78%); EX Bits sent 728 b/s (baseline 5.7 kb/s, -87%); IN Bits received 448 b/s (baseline 5.0 kb/s, -91%); IN Bits sent 640 b/s (baseline 2.0 kb/s, -68%). Errors/discards: none. ICMP probe result not collected. Device uptime counter 86403. Observed symptom pattern: Traffic loss with links up (black-holing). Evidence: total traffic -82% vs 30-min baseline.",
+  "evidence": [
+   "total traffic -82% vs 30-min baseline"
+  ],
+  "retrieved": [
+   "wiki-packet-loss#3",
+   "wiki-packet-loss#5",
+   "wiki-duplex-mismatch#6",
+   "wiki-network-congestion#20",
+   "wiki-ethernet-flow-control#4",
+   "wiki-packet-loss#2",
+   "wiki-network-congestion#3",
+   "rfc2863#66",
+   "wiki-packet-loss#12",
+   "wiki-bufferbloat#6"
+  ],
+  "keyword_relevant": [
+   true,
+   true,
+   false,
+   true,
+   false,
+   true,
+   true,
+   false,
+   true,
+   false
+  ]
+ },
+ {
+  "query_id": 27,
+  "source": "sofi-test",
+  "category": "traffic_loss",
+  "arm": "structured+reformulation",
+  "query": "Core switch CoreSwitch-I at 2019-06-28 22:45 UTC. Fault detector probability 0.81. Interface status: port P up; external interface EX up; internal interface IN up. Traffic: P Bits received 168 b/s (baseline 160 b/s, +5%); P Bits sent 240 b/s (baseline 208 b/s, +15%); EX Bits received 400 b/s (baseline 1.8 kb/s, -78%); EX Bits sent 728 b/s (baseline 5.7 kb/s, -87%); IN Bits received 448 b/s (baseline 5.0 kb/s, -91%); IN Bits sent 640 b/s (baseline 2.0 kb/s, -68%). Errors/discards: none. ICMP probe result not collected. Device uptime counter 86403. Observed symptom pattern: Traffic loss with links up (black-holing). Evidence: total traffic -82% vs 30-min baseline.",
+  "evidence": [
+   "total traffic -82% vs 30-min baseline"
+  ],
+  "retrieved": [
+   "wiki-packet-loss#3",
+   "wiki-packet-loss#5",
+   "wiki-duplex-mismatch#6",
+   "wiki-network-congestion#20",
+   "wiki-ethernet-flow-control#4",
+   "wiki-packet-loss#2",
+   "wiki-network-congestion#3",
+   "rfc2863#66",
+   "wiki-packet-loss#12",
+   "wiki-bufferbloat#6"
+  ],
+  "keyword_relevant": [
+   true,
+   true,
+   false,
+   true,
+   false,
+   true,
+   true,
+   false,
+   true,
+   false
+  ]
+ },
+ {
+  "query_id": 28,
+  "source": "sofi-test",
+  "category": "traffic_loss",
+  "arm": "raw",
+  "query": "Core switch CoreSwitch-I at 2019-06-28 22:48 UTC. Fault detector probability 0.82. Interface status: port P up; external interface EX up; internal interface IN up. Traffic: P Bits received 168 b/s (baseline 160 b/s, +5%); P Bits sent 216 b/s (baseline 208 b/s, +4%); EX Bits received 416 b/s (baseline 1.4 kb/s, -71%); EX Bits sent 720 b/s (baseline 4.0 kb/s, -82%); IN Bits received 448 b/s (baseline 3.3 kb/s, -86%); IN Bits sent 648 b/s (baseline 1.7 kb/s, -61%). Errors/discards: none. ICMP probe result not collected. Device uptime counter 86580. Observed symptom pattern: Traffic loss with links up (black-holing). Evidence: total traffic -76% vs 30-min baseline.",
+  "evidence": [
+   "total traffic -76% vs 30-min baseline"
+  ],
+  "retrieved": [
+   "rfc3635#121",
+   "linux-interface-statistics#23",
+   "linux-interface-statistics#26",
+   "linux-interface-statistics#25",
+   "rfc3635#86",
+   "rfc3635#76",
+   "rfc3635#123",
+   "rfc3635#117",
+   "linux-interface-statistics#20",
+   "linux-interface-statistics#19"
+  ],
+  "keyword_relevant": [
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "query_id": 28,
+  "source": "sofi-test",
+  "category": "traffic_loss",
+  "arm": "structured",
+  "query": "Core switch CoreSwitch-I at 2019-06-28 22:48 UTC. Fault detector probability 0.82. Interface status: port P up; external interface EX up; internal interface IN up. Traffic: P Bits received 168 b/s (baseline 160 b/s, +5%); P Bits sent 216 b/s (baseline 208 b/s, +4%); EX Bits received 416 b/s (baseline 1.4 kb/s, -71%); EX Bits sent 720 b/s (baseline 4.0 kb/s, -82%); IN Bits received 448 b/s (baseline 3.3 kb/s, -86%); IN Bits sent 648 b/s (baseline 1.7 kb/s, -61%). Errors/discards: none. ICMP probe result not collected. Device uptime counter 86580. Observed symptom pattern: Traffic loss with links up (black-holing). Evidence: total traffic -76% vs 30-min baseline.",
+  "evidence": [
+   "total traffic -76% vs 30-min baseline"
+  ],
+  "retrieved": [
+   "wiki-packet-loss#3",
+   "wiki-packet-loss#5",
+   "wiki-duplex-mismatch#6",
+   "wiki-network-congestion#20",
+   "wiki-ethernet-flow-control#4",
+   "wiki-packet-loss#2",
+   "wiki-network-congestion#3",
+   "wiki-packet-loss#12",
+   "wiki-bufferbloat#6",
+   "rfc2863#66"
+  ],
+  "keyword_relevant": [
+   true,
+   true,
+   false,
+   true,
+   false,
+   true,
+   true,
+   true,
+   false,
+   false
+  ]
+ },
+ {
+  "query_id": 28,
+  "source": "sofi-test",
+  "category": "traffic_loss",
+  "arm": "structured+reformulation",
+  "query": "Core switch CoreSwitch-I at 2019-06-28 22:48 UTC. Fault detector probability 0.82. Interface status: port P up; external interface EX up; internal interface IN up. Traffic: P Bits received 168 b/s (baseline 160 b/s, +5%); P Bits sent 216 b/s (baseline 208 b/s, +4%); EX Bits received 416 b/s (baseline 1.4 kb/s, -71%); EX Bits sent 720 b/s (baseline 4.0 kb/s, -82%); IN Bits received 448 b/s (baseline 3.3 kb/s, -86%); IN Bits sent 648 b/s (baseline 1.7 kb/s, -61%). Errors/discards: none. ICMP probe result not collected. Device uptime counter 86580. Observed symptom pattern: Traffic loss with links up (black-holing). Evidence: total traffic -76% vs 30-min baseline.",
+  "evidence": [
+   "total traffic -76% vs 30-min baseline"
+  ],
+  "retrieved": [
+   "wiki-packet-loss#3",
+   "wiki-packet-loss#5",
+   "wiki-duplex-mismatch#6",
+   "wiki-network-congestion#20",
+   "wiki-ethernet-flow-control#4",
+   "wiki-packet-loss#2",
+   "wiki-network-congestion#3",
+   "wiki-packet-loss#12",
+   "wiki-bufferbloat#6",
+   "rfc2863#66"
+  ],
+  "keyword_relevant": [
+   true,
+   true,
+   false,
+   true,
+   false,
+   true,
+   true,
+   true,
+   false,
+   false
+  ]
+ },
+ {
+  "query_id": 29,
+  "source": "sofi-test",
+  "category": "traffic_loss",
+  "arm": "raw",
+  "query": "Core switch CoreSwitch-I at 2019-09-13 20:54 UTC. Fault detector probability 0.74. Interface status: port P up; external interface EX up; internal interface IN up. Traffic: P Bits received 168 b/s (baseline 160 b/s, +5%); P Bits sent 216 b/s (baseline 208 b/s, +4%); EX Bits received 408 b/s (baseline 424 b/s, -4%); EX Bits sent 704 b/s (baseline 11.1 kb/s, -94%); IN Bits received 432 b/s (baseline 10.4 kb/s, -96%); IN Bits sent 640 b/s (baseline 652 b/s, -2%). Errors/discards: none. ICMP probe result not collected. Device uptime counter 79901. Observed symptom pattern: Traffic loss with links up (black-holing). Evidence: total traffic -89% vs 30-min baseline.",
+  "evidence": [
+   "total traffic -89% vs 30-min baseline"
+  ],
+  "retrieved": [
+   "linux-interface-statistics#23",
+   "rfc3635#121",
+   "linux-interface-statistics#26",
+   "linux-interface-statistics#25",
+   "rfc3635#86",
+   "rfc3635#76",
+   "linux-interface-statistics#19",
+   "rfc3635#123",
+   "linux-interface-statistics#20",
+   "rfc3635#117"
+  ],
+  "keyword_relevant": [
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "query_id": 29,
+  "source": "sofi-test",
+  "category": "traffic_loss",
+  "arm": "structured",
+  "query": "Core switch CoreSwitch-I at 2019-09-13 20:54 UTC. Fault detector probability 0.74. Interface status: port P up; external interface EX up; internal interface IN up. Traffic: P Bits received 168 b/s (baseline 160 b/s, +5%); P Bits sent 216 b/s (baseline 208 b/s, +4%); EX Bits received 408 b/s (baseline 424 b/s, -4%); EX Bits sent 704 b/s (baseline 11.1 kb/s, -94%); IN Bits received 432 b/s (baseline 10.4 kb/s, -96%); IN Bits sent 640 b/s (baseline 652 b/s, -2%). Errors/discards: none. ICMP probe result not collected. Device uptime counter 79901. Observed symptom pattern: Traffic loss with links up (black-holing). Evidence: total traffic -89% vs 30-min baseline.",
+  "evidence": [
+   "total traffic -89% vs 30-min baseline"
+  ],
+  "retrieved": [
+   "wiki-packet-loss#3",
+   "wiki-packet-loss#5",
+   "wiki-duplex-mismatch#6",
+   "wiki-network-congestion#20",
+   "wiki-ethernet-flow-control#4",
+   "wiki-packet-loss#2",
+   "wiki-network-congestion#3",
+   "rfc2863#66",
+   "wiki-bufferbloat#6",
+   "wiki-network-congestion#4"
+  ],
+  "keyword_relevant": [
+   true,
+   true,
+   false,
+   true,
+   false,
+   true,
+   true,
+   false,
+   false,
+   true
+  ]
+ },
+ {
+  "query_id": 29,
+  "source": "sofi-test",
+  "category": "traffic_loss",
+  "arm": "structured+reformulation",
+  "query": "Core switch CoreSwitch-I at 2019-09-13 20:54 UTC. Fault detector probability 0.74. Interface status: port P up; external interface EX up; internal interface IN up. Traffic: P Bits received 168 b/s (baseline 160 b/s, +5%); P Bits sent 216 b/s (baseline 208 b/s, +4%); EX Bits received 408 b/s (baseline 424 b/s, -4%); EX Bits sent 704 b/s (baseline 11.1 kb/s, -94%); IN Bits received 432 b/s (baseline 10.4 kb/s, -96%); IN Bits sent 640 b/s (baseline 652 b/s, -2%). Errors/discards: none. ICMP probe result not collected. Device uptime counter 79901. Observed symptom pattern: Traffic loss with links up (black-holing). Evidence: total traffic -89% vs 30-min baseline.",
+  "evidence": [
+   "total traffic -89% vs 30-min baseline"
+  ],
+  "retrieved": [
+   "wiki-packet-loss#3",
+   "wiki-packet-loss#5",
+   "wiki-duplex-mismatch#6",
+   "wiki-network-congestion#20",
+   "wiki-ethernet-flow-control#4",
+   "wiki-packet-loss#2",
+   "wiki-network-congestion#3",
+   "rfc2863#66",
+   "wiki-bufferbloat#6",
+   "wiki-network-congestion#4"
+  ],
+  "keyword_relevant": [
+   true,
+   true,
+   false,
+   true,
+   false,
+   true,
+   true,
+   false,
+   false,
+   true
+  ]
+ },
+ {
+  "query_id": 30,
+  "source": "sofi-test",
+  "category": "traffic_loss",
+  "arm": "raw",
+  "query": "Core switch CoreSwitch-I at 2019-09-13 20:57 UTC. Fault detector probability 0.67. Interface status: port P up; external interface EX up; internal interface IN up. Traffic: P Bits received 152 b/s (baseline 160 b/s, -5%); P Bits sent 200 b/s (baseline 212 b/s, -6%); EX Bits received 416 b/s (baseline 424 b/s, -2%); EX Bits sent 776 b/s (baseline 9.7 kb/s, -92%); IN Bits received 456 b/s (baseline 9.5 kb/s, -95%); IN Bits sent 672 b/s (baseline 652 b/s, +3%). Errors/discards: none. ICMP probe result not collected. Device uptime counter 80067. Observed symptom pattern: Traffic loss with links up (black-holing). Evidence: total traffic -87% vs 30-min baseline.",
+  "evidence": [
+   "total traffic -87% vs 30-min baseline"
+  ],
+  "retrieved": [
+   "rfc3635#121",
+   "linux-interface-statistics#23",
+   "linux-interface-statistics#26",
+   "rfc3635#86",
+   "rfc3635#76",
+   "linux-interface-statistics#25",
+   "rfc3635#123",
+   "rfc3635#117",
+   "linux-interface-statistics#19",
+   "linux-interface-statistics#20"
+  ],
+  "keyword_relevant": [
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "query_id": 30,
+  "source": "sofi-test",
+  "category": "traffic_loss",
+  "arm": "structured",
+  "query": "Core switch CoreSwitch-I at 2019-09-13 20:57 UTC. Fault detector probability 0.67. Interface status: port P up; external interface EX up; internal interface IN up. Traffic: P Bits received 152 b/s (baseline 160 b/s, -5%); P Bits sent 200 b/s (baseline 212 b/s, -6%); EX Bits received 416 b/s (baseline 424 b/s, -2%); EX Bits sent 776 b/s (baseline 9.7 kb/s, -92%); IN Bits received 456 b/s (baseline 9.5 kb/s, -95%); IN Bits sent 672 b/s (baseline 652 b/s, +3%). Errors/discards: none. ICMP probe result not collected. Device uptime counter 80067. Observed symptom pattern: Traffic loss with links up (black-holing). Evidence: total traffic -87% vs 30-min baseline.",
+  "evidence": [
+   "total traffic -87% vs 30-min baseline"
+  ],
+  "retrieved": [
+   "wiki-packet-loss#3",
+   "wiki-packet-loss#5",
+   "wiki-duplex-mismatch#6",
+   "wiki-network-congestion#20",
+   "wiki-ethernet-flow-control#4",
+   "wiki-packet-loss#2",
+   "wiki-network-congestion#3",
+   "rfc2863#66",
+   "wiki-bufferbloat#6",
+   "wiki-packet-loss#12"
+  ],
+  "keyword_relevant": [
+   true,
+   true,
+   false,
+   true,
+   false,
+   true,
+   true,
+   false,
+   false,
+   true
+  ]
+ },
+ {
+  "query_id": 30,
+  "source": "sofi-test",
+  "category": "traffic_loss",
+  "arm": "structured+reformulation",
+  "query": "Core switch CoreSwitch-I at 2019-09-13 20:57 UTC. Fault detector probability 0.67. Interface status: port P up; external interface EX up; internal interface IN up. Traffic: P Bits received 152 b/s (baseline 160 b/s, -5%); P Bits sent 200 b/s (baseline 212 b/s, -6%); EX Bits received 416 b/s (baseline 424 b/s, -2%); EX Bits sent 776 b/s (baseline 9.7 kb/s, -92%); IN Bits received 456 b/s (baseline 9.5 kb/s, -95%); IN Bits sent 672 b/s (baseline 652 b/s, +3%). Errors/discards: none. ICMP probe result not collected. Device uptime counter 80067. Observed symptom pattern: Traffic loss with links up (black-holing). Evidence: total traffic -87% vs 30-min baseline.",
+  "evidence": [
+   "total traffic -87% vs 30-min baseline"
+  ],
+  "retrieved": [
+   "wiki-packet-loss#3",
+   "wiki-packet-loss#5",
+   "wiki-duplex-mismatch#6",
+   "wiki-network-congestion#20",
+   "wiki-ethernet-flow-control#4",
+   "wiki-packet-loss#2",
+   "wiki-network-congestion#3",
+   "rfc2863#66",
+   "wiki-bufferbloat#6",
+   "wiki-packet-loss#12"
+  ],
+  "keyword_relevant": [
+   true,
+   true,
+   false,
+   true,
+   false,
+   true,
+   true,
+   false,
+   false,
+   true
+  ]
+ },
+ {
+  "query_id": 31,
+  "source": "sofi-test",
+  "category": "traffic_loss",
+  "arm": "raw",
+  "query": "Core switch CoreSwitch-I at 2019-09-13 21:00 UTC. Fault detector probability 0.76. Interface status: port P up; external interface EX up; internal interface IN up. Traffic: P Bits received 160 b/s (baseline 156 b/s, +3%); P Bits sent 208 b/s (baseline 212 b/s, -2%); EX Bits received 408 b/s (baseline 420 b/s, -3%); EX Bits sent 744 b/s (baseline 9.7 kb/s, -92%); IN Bits received 456 b/s (baseline 9.5 kb/s, -95%); IN Bits sent 624 b/s (baseline 652 b/s, -4%). Errors/discards: none. ICMP probe result not collected. Device uptime counter 80235. Observed symptom pattern: Traffic loss with links up (black-holing). Evidence: total traffic -87% vs 30-min baseline.",
+  "evidence": [
+   "total traffic -87% vs 30-min baseline"
+  ],
+  "retrieved": [
+   "linux-interface-statistics#26",
+   "linux-interface-statistics#25",
+   "rfc3635#121",
+   "linux-interface-statistics#23",
+   "rfc3635#86",
+   "rfc3635#76",
+   "rfc3635#66",
+   "rfc3635#117",
+   "linux-interface-statistics#20",
+   "rfc3635#82"
+  ],
+  "keyword_relevant": [
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "query_id": 31,
+  "source": "sofi-test",
+  "category": "traffic_loss",
+  "arm": "structured",
+  "query": "Core switch CoreSwitch-I at 2019-09-13 21:00 UTC. Fault detector probability 0.76. Interface status: port P up; external interface EX up; internal interface IN up. Traffic: P Bits received 160 b/s (baseline 156 b/s, +3%); P Bits sent 208 b/s (baseline 212 b/s, -2%); EX Bits received 408 b/s (baseline 420 b/s, -3%); EX Bits sent 744 b/s (baseline 9.7 kb/s, -92%); IN Bits received 456 b/s (baseline 9.5 kb/s, -95%); IN Bits sent 624 b/s (baseline 652 b/s, -4%). Errors/discards: none. ICMP probe result not collected. Device uptime counter 80235. Observed symptom pattern: Traffic loss with links up (black-holing). Evidence: total traffic -87% vs 30-min baseline.",
+  "evidence": [
+   "total traffic -87% vs 30-min baseline"
+  ],
+  "retrieved": [
+   "wiki-packet-loss#3",
+   "wiki-packet-loss#5",
+   "wiki-duplex-mismatch#6",
+   "wiki-network-congestion#20",
+   "wiki-ethernet-flow-control#4",
+   "wiki-packet-loss#2",
+   "wiki-network-congestion#3",
+   "rfc2863#66",
+   "wiki-bufferbloat#6",
+   "wiki-packet-loss#12"
+  ],
+  "keyword_relevant": [
+   true,
+   true,
+   false,
+   true,
+   false,
+   true,
+   true,
+   false,
+   false,
+   true
+  ]
+ },
+ {
+  "query_id": 31,
+  "source": "sofi-test",
+  "category": "traffic_loss",
+  "arm": "structured+reformulation",
+  "query": "Core switch CoreSwitch-I at 2019-09-13 21:00 UTC. Fault detector probability 0.76. Interface status: port P up; external interface EX up; internal interface IN up. Traffic: P Bits received 160 b/s (baseline 156 b/s, +3%); P Bits sent 208 b/s (baseline 212 b/s, -2%); EX Bits received 408 b/s (baseline 420 b/s, -3%); EX Bits sent 744 b/s (baseline 9.7 kb/s, -92%); IN Bits received 456 b/s (baseline 9.5 kb/s, -95%); IN Bits sent 624 b/s (baseline 652 b/s, -4%). Errors/discards: none. ICMP probe result not collected. Device uptime counter 80235. Observed symptom pattern: Traffic loss with links up (black-holing). Evidence: total traffic -87% vs 30-min baseline.",
+  "evidence": [
+   "total traffic -87% vs 30-min baseline"
+  ],
+  "retrieved": [
+   "wiki-packet-loss#3",
+   "wiki-packet-loss#5",
+   "wiki-duplex-mismatch#6",
+   "wiki-network-congestion#20",
+   "wiki-ethernet-flow-control#4",
+   "wiki-packet-loss#2",
+   "wiki-network-congestion#3",
+   "rfc2863#66",
+   "wiki-bufferbloat#6",
+   "wiki-packet-loss#12"
+  ],
+  "keyword_relevant": [
+   true,
+   true,
+   false,
+   true,
+   false,
+   true,
+   true,
+   false,
+   false,
+   true
+  ]
+ },
+ {
+  "query_id": 32,
+  "source": "sofi-test",
+  "category": "traffic_loss",
+  "arm": "raw",
+  "query": "Core switch CoreSwitch-I at 2019-09-13 21:06 UTC. Fault detector probability 0.71. Interface status: port P up; external interface EX up; internal interface IN up. Traffic: P Bits received 152 b/s (baseline 160 b/s, -5%); P Bits sent 200 b/s (baseline 212 b/s, -6%); EX Bits received 400 b/s (baseline 412 b/s, -3%); EX Bits sent 744 b/s (baseline 8.1 kb/s, -91%); IN Bits received 456 b/s (baseline 7.7 kb/s, -94%); IN Bits sent 624 b/s (baseline 644 b/s, -3%). Errors/discards: none. ICMP probe result not collected. Device uptime counter 80571. Observed symptom pattern: Traffic loss with links up (black-holing). Evidence: total traffic -85% vs 30-min baseline.",
+  "evidence": [
+   "total traffic -85% vs 30-min baseline"
+  ],
+  "retrieved": [
+   "linux-interface-statistics#23",
+   "rfc3635#121",
+   "linux-interface-statistics#26",
+   "linux-interface-statistics#25",
+   "rfc3635#86",
+   "rfc3635#76",
+   "linux-interface-statistics#19",
+   "rfc3635#123",
+   "linux-interface-statistics#20",
+   "rfc3635#117"
+  ],
+  "keyword_relevant": [
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "query_id": 32,
+  "source": "sofi-test",
+  "category": "traffic_loss",
+  "arm": "structured",
+  "query": "Core switch CoreSwitch-I at 2019-09-13 21:06 UTC. Fault detector probability 0.71. Interface status: port P up; external interface EX up; internal interface IN up. Traffic: P Bits received 152 b/s (baseline 160 b/s, -5%); P Bits sent 200 b/s (baseline 212 b/s, -6%); EX Bits received 400 b/s (baseline 412 b/s, -3%); EX Bits sent 744 b/s (baseline 8.1 kb/s, -91%); IN Bits received 456 b/s (baseline 7.7 kb/s, -94%); IN Bits sent 624 b/s (baseline 644 b/s, -3%). Errors/discards: none. ICMP probe result not collected. Device uptime counter 80571. Observed symptom pattern: Traffic loss with links up (black-holing). Evidence: total traffic -85% vs 30-min baseline.",
+  "evidence": [
+   "total traffic -85% vs 30-min baseline"
+  ],
+  "retrieved": [
+   "wiki-packet-loss#3",
+   "wiki-packet-loss#5",
+   "wiki-duplex-mismatch#6",
+   "wiki-network-congestion#20",
+   "wiki-ethernet-flow-control#4",
+   "wiki-packet-loss#2",
+   "wiki-network-congestion#3",
+   "rfc2863#66",
+   "wiki-bufferbloat#6",
+   "wiki-packet-loss#12"
+  ],
+  "keyword_relevant": [
+   true,
+   true,
+   false,
+   true,
+   false,
+   true,
+   true,
+   false,
+   false,
+   true
+  ]
+ },
+ {
+  "query_id": 32,
+  "source": "sofi-test",
+  "category": "traffic_loss",
+  "arm": "structured+reformulation",
+  "query": "Core switch CoreSwitch-I at 2019-09-13 21:06 UTC. Fault detector probability 0.71. Interface status: port P up; external interface EX up; internal interface IN up. Traffic: P Bits received 152 b/s (baseline 160 b/s, -5%); P Bits sent 200 b/s (baseline 212 b/s, -6%); EX Bits received 400 b/s (baseline 412 b/s, -3%); EX Bits sent 744 b/s (baseline 8.1 kb/s, -91%); IN Bits received 456 b/s (baseline 7.7 kb/s, -94%); IN Bits sent 624 b/s (baseline 644 b/s, -3%). Errors/discards: none. ICMP probe result not collected. Device uptime counter 80571. Observed symptom pattern: Traffic loss with links up (black-holing). Evidence: total traffic -85% vs 30-min baseline.",
+  "evidence": [
+   "total traffic -85% vs 30-min baseline"
+  ],
+  "retrieved": [
+   "wiki-packet-loss#3",
+   "wiki-packet-loss#5",
+   "wiki-duplex-mismatch#6",
+   "wiki-network-congestion#20",
+   "wiki-ethernet-flow-control#4",
+   "wiki-packet-loss#2",
+   "wiki-network-congestion#3",
+   "rfc2863#66",
+   "wiki-bufferbloat#6",
+   "wiki-packet-loss#12"
+  ],
+  "keyword_relevant": [
+   true,
+   true,
+   false,
+   true,
+   false,
+   true,
+   true,
+   false,
+   false,
+   true
+  ]
+ },
+ {
+  "query_id": 33,
+  "source": "sofi-test",
+  "category": "traffic_loss",
+  "arm": "raw",
+  "query": "Core switch CoreSwitch-I at 2019-09-13 23:03 UTC. Fault detector probability 0.51. Interface status: port P up; external interface EX up; internal interface IN up. Traffic: P Bits received 168 b/s (baseline 160 b/s, +5%); P Bits sent 208 b/s (baseline 208 b/s, +0%); EX Bits received 240 b/s (baseline 6.9 kb/s, -97%); EX Bits sent 928 b/s (baseline 7.5 kb/s, -88%); IN Bits received 0 b/s (baseline 7.3 kb/s, -100%); IN Bits sent 408 b/s (baseline 7.2 kb/s, -94%). Errors/discards: none. ICMP probe result not collected. Device uptime counter 87060. Observed symptom pattern: Traffic loss with links up (black-holing). Evidence: total traffic -93% vs 30-min baseline; forwarding imbalance fwd_ratio_in_to_ex=+6.8 (log ratio).",
+  "evidence": [
+   "total traffic -93% vs 30-min baseline",
+   "forwarding imbalance fwd_ratio_in_to_ex=+6.8 (log ratio)"
+  ],
+  "retrieved": [
+   "linux-interface-statistics#23",
+   "linux-interface-statistics#26",
+   "rfc3635#121",
+   "linux-interface-statistics#25",
+   "rfc3635#86",
+   "linux-interface-statistics#19",
+   "rfc3635#123",
+   "linux-interface-statistics#20",
+   "rfc3635#76",
+   "rfc3635#117"
+  ],
+  "keyword_relevant": [
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "query_id": 33,
+  "source": "sofi-test",
+  "category": "traffic_loss",
+  "arm": "structured",
+  "query": "Core switch CoreSwitch-I at 2019-09-13 23:03 UTC. Fault detector probability 0.51. Interface status: port P up; external interface EX up; internal interface IN up. Traffic: P Bits received 168 b/s (baseline 160 b/s, +5%); P Bits sent 208 b/s (baseline 208 b/s, +0%); EX Bits received 240 b/s (baseline 6.9 kb/s, -97%); EX Bits sent 928 b/s (baseline 7.5 kb/s, -88%); IN Bits received 0 b/s (baseline 7.3 kb/s, -100%); IN Bits sent 408 b/s (baseline 7.2 kb/s, -94%). Errors/discards: none. ICMP probe result not collected. Device uptime counter 87060. Observed symptom pattern: Traffic loss with links up (black-holing). Evidence: total traffic -93% vs 30-min baseline; forwarding imbalance fwd_ratio_in_to_ex=+6.8 (log ratio).",
+  "evidence": [
+   "total traffic -93% vs 30-min baseline",
+   "forwarding imbalance fwd_ratio_in_to_ex=+6.8 (log ratio)"
+  ],
+  "retrieved": [
+   "wiki-packet-loss#3",
+   "wiki-packet-loss#5",
+   "rfc2863#66",
+   "wiki-network-congestion#3",
+   "wiki-duplex-mismatch#6",
+   "wiki-network-congestion#20",
+   "wiki-network-congestion#4",
+   "wiki-ethernet-flow-control#4",
+   "wiki-packet-loss#2",
+   "rfc2863#58"
+  ],
+  "keyword_relevant": [
+   true,
+   true,
+   false,
+   true,
+   false,
+   true,
+   true,
+   false,
+   true,
+   false
+  ]
+ },
+ {
+  "query_id": 33,
+  "source": "sofi-test",
+  "category": "traffic_loss",
+  "arm": "structured+reformulation",
+  "query": "Core switch CoreSwitch-I at 2019-09-13 23:03 UTC. Fault detector probability 0.51. Interface status: port P up; external interface EX up; internal interface IN up. Traffic: P Bits received 168 b/s (baseline 160 b/s, +5%); P Bits sent 208 b/s (baseline 208 b/s, +0%); EX Bits received 240 b/s (baseline 6.9 kb/s, -97%); EX Bits sent 928 b/s (baseline 7.5 kb/s, -88%); IN Bits received 0 b/s (baseline 7.3 kb/s, -100%); IN Bits sent 408 b/s (baseline 7.2 kb/s, -94%). Errors/discards: none. ICMP probe result not collected. Device uptime counter 87060. Observed symptom pattern: Traffic loss with links up (black-holing). Evidence: total traffic -93% vs 30-min baseline; forwarding imbalance fwd_ratio_in_to_ex=+6.8 (log ratio).",
+  "evidence": [
+   "total traffic -93% vs 30-min baseline",
+   "forwarding imbalance fwd_ratio_in_to_ex=+6.8 (log ratio)"
+  ],
+  "retrieved": [
+   "wiki-packet-loss#3",
+   "wiki-packet-loss#5",
+   "rfc2863#66",
+   "wiki-network-congestion#3",
+   "wiki-duplex-mismatch#6",
+   "wiki-network-congestion#20",
+   "wiki-network-congestion#4",
+   "wiki-ethernet-flow-control#4",
+   "wiki-packet-loss#2",
+   "rfc2863#58"
+  ],
+  "keyword_relevant": [
+   true,
+   true,
+   false,
+   true,
+   false,
+   true,
+   true,
+   false,
+   true,
+   false
+  ]
+ },
+ {
+  "query_id": 34,
+  "source": "sofi-test",
+  "category": "traffic_loss",
+  "arm": "raw",
+  "query": "Core switch CoreSwitch-I at 2019-09-13 23:06 UTC. Fault detector probability 0.79. Interface status: port P up; external interface EX up; internal interface IN up. Traffic: P Bits received 152 b/s (baseline 160 b/s, -5%); P Bits sent 200 b/s (baseline 208 b/s, -4%); EX Bits received 192 b/s (baseline 6.9 kb/s, -97%); EX Bits sent 320 b/s (baseline 5.8 kb/s, -95%); IN Bits received 0 b/s (baseline 5.3 kb/s, -100%); IN Bits sent 400 b/s (baseline 7.1 kb/s, -94%). Errors/discards: none. ICMP probe result not collected. Device uptime counter 87226. Observed symptom pattern: Traffic loss with links up (black-holing). Evidence: total traffic -95% vs 30-min baseline; forwarding imbalance fwd_ratio_in_to_ex=+5.8 (log ratio).",
+  "evidence": [
+   "total traffic -95% vs 30-min baseline",
+   "forwarding imbalance fwd_ratio_in_to_ex=+5.8 (log ratio)"
+  ],
+  "retrieved": [
+   "linux-interface-statistics#23",
+   "linux-interface-statistics#26",
+   "linux-interface-statistics#25",
+   "rfc3635#121",
+   "linux-interface-statistics#19",
+   "rfc3635#86",
+   "linux-interface-statistics#20",
+   "rfc3635#123",
+   "rfc3635#76",
+   "rfc3635#117"
+  ],
+  "keyword_relevant": [
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "query_id": 34,
+  "source": "sofi-test",
+  "category": "traffic_loss",
+  "arm": "structured",
+  "query": "Core switch CoreSwitch-I at 2019-09-13 23:06 UTC. Fault detector probability 0.79. Interface status: port P up; external interface EX up; internal interface IN up. Traffic: P Bits received 152 b/s (baseline 160 b/s, -5%); P Bits sent 200 b/s (baseline 208 b/s, -4%); EX Bits received 192 b/s (baseline 6.9 kb/s, -97%); EX Bits sent 320 b/s (baseline 5.8 kb/s, -95%); IN Bits received 0 b/s (baseline 5.3 kb/s, -100%); IN Bits sent 400 b/s (baseline 7.1 kb/s, -94%). Errors/discards: none. ICMP probe result not collected. Device uptime counter 87226. Observed symptom pattern: Traffic loss with links up (black-holing). Evidence: total traffic -95% vs 30-min baseline; forwarding imbalance fwd_ratio_in_to_ex=+5.8 (log ratio).",
+  "evidence": [
+   "total traffic -95% vs 30-min baseline",
+   "forwarding imbalance fwd_ratio_in_to_ex=+5.8 (log ratio)"
+  ],
+  "retrieved": [
+   "wiki-packet-loss#3",
+   "wiki-packet-loss#5",
+   "rfc2863#66",
+   "wiki-duplex-mismatch#6",
+   "wiki-network-congestion#3",
+   "wiki-network-congestion#20",
+   "wiki-network-congestion#4",
+   "wiki-ethernet-flow-control#4",
+   "wiki-packet-loss#2",
+   "rfc2863#58"
+  ],
+  "keyword_relevant": [
+   true,
+   true,
+   false,
+   false,
+   true,
+   true,
+   true,
+   false,
+   true,
+   false
+  ]
+ },
+ {
+  "query_id": 34,
+  "source": "sofi-test",
+  "category": "traffic_loss",
+  "arm": "structured+reformulation",
+  "query": "Core switch CoreSwitch-I at 2019-09-13 23:06 UTC. Fault detector probability 0.79. Interface status: port P up; external interface EX up; internal interface IN up. Traffic: P Bits received 152 b/s (baseline 160 b/s, -5%); P Bits sent 200 b/s (baseline 208 b/s, -4%); EX Bits received 192 b/s (baseline 6.9 kb/s, -97%); EX Bits sent 320 b/s (baseline 5.8 kb/s, -95%); IN Bits received 0 b/s (baseline 5.3 kb/s, -100%); IN Bits sent 400 b/s (baseline 7.1 kb/s, -94%). Errors/discards: none. ICMP probe result not collected. Device uptime counter 87226. Observed symptom pattern: Traffic loss with links up (black-holing). Evidence: total traffic -95% vs 30-min baseline; forwarding imbalance fwd_ratio_in_to_ex=+5.8 (log ratio).",
+  "evidence": [
+   "total traffic -95% vs 30-min baseline",
+   "forwarding imbalance fwd_ratio_in_to_ex=+5.8 (log ratio)"
+  ],
+  "retrieved": [
+   "wiki-packet-loss#3",
+   "wiki-packet-loss#5",
+   "rfc2863#66",
+   "wiki-duplex-mismatch#6",
+   "wiki-network-congestion#3",
+   "wiki-network-congestion#20",
+   "wiki-network-congestion#4",
+   "wiki-ethernet-flow-control#4",
+   "wiki-packet-loss#2",
+   "rfc2863#58"
+  ],
+  "keyword_relevant": [
+   true,
+   true,
+   false,
+   false,
+   true,
+   true,
+   true,
+   false,
+   true,
+   false
+  ]
+ },
+ {
+  "query_id": 35,
+  "source": "sofi-test",
+  "category": "traffic_loss",
+  "arm": "raw",
+  "query": "Core switch CoreSwitch-I at 2019-09-13 23:09 UTC. Fault detector probability 0.76. Interface status: port P up; external interface EX up; internal interface IN up. Traffic: P Bits received 152 b/s (baseline 160 b/s, -5%); P Bits sent 200 b/s (baseline 208 b/s, -4%); EX Bits received 248 b/s (baseline 6.9 kb/s, -96%); EX Bits sent 312 b/s (baseline 4.1 kb/s, -92%); IN Bits received 0 b/s (baseline 3.1 kb/s, -100%); IN Bits sent 384 b/s (baseline 7.1 kb/s, -95%). Errors/discards: none. ICMP probe result not collected. Device uptime counter 87389. Observed symptom pattern: Traffic loss with links up (black-holing). Evidence: total traffic -94% vs 30-min baseline; forwarding imbalance fwd_ratio_in_to_ex=+5.7 (log ratio).",
+  "evidence": [
+   "total traffic -94% vs 30-min baseline",
+   "forwarding imbalance fwd_ratio_in_to_ex=+5.7 (log ratio)"
+  ],
+  "retrieved": [
+   "linux-interface-statistics#23",
+   "linux-interface-statistics#26",
+   "linux-interface-statistics#25",
+   "rfc3635#121",
+   "rfc3635#86",
+   "rfc3635#123",
+   "linux-interface-statistics#20",
+   "linux-interface-statistics#19",
+   "rfc3635#76",
+   "rfc3635#117"
+  ],
+  "keyword_relevant": [
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "query_id": 35,
+  "source": "sofi-test",
+  "category": "traffic_loss",
+  "arm": "structured",
+  "query": "Core switch CoreSwitch-I at 2019-09-13 23:09 UTC. Fault detector probability 0.76. Interface status: port P up; external interface EX up; internal interface IN up. Traffic: P Bits received 152 b/s (baseline 160 b/s, -5%); P Bits sent 200 b/s (baseline 208 b/s, -4%); EX Bits received 248 b/s (baseline 6.9 kb/s, -96%); EX Bits sent 312 b/s (baseline 4.1 kb/s, -92%); IN Bits received 0 b/s (baseline 3.1 kb/s, -100%); IN Bits sent 384 b/s (baseline 7.1 kb/s, -95%). Errors/discards: none. ICMP probe result not collected. Device uptime counter 87389. Observed symptom pattern: Traffic loss with links up (black-holing). Evidence: total traffic -94% vs 30-min baseline; forwarding imbalance fwd_ratio_in_to_ex=+5.7 (log ratio).",
+  "evidence": [
+   "total traffic -94% vs 30-min baseline",
+   "forwarding imbalance fwd_ratio_in_to_ex=+5.7 (log ratio)"
+  ],
+  "retrieved": [
+   "wiki-packet-loss#3",
+   "wiki-packet-loss#5",
+   "rfc2863#66",
+   "wiki-network-congestion#3",
+   "wiki-duplex-mismatch#6",
+   "wiki-network-congestion#20",
+   "wiki-network-congestion#4",
+   "wiki-ethernet-flow-control#4",
+   "wiki-packet-loss#2",
+   "rfc2863#58"
+  ],
+  "keyword_relevant": [
+   true,
+   true,
+   false,
+   true,
+   false,
+   true,
+   true,
+   false,
+   true,
+   false
+  ]
+ },
+ {
+  "query_id": 35,
+  "source": "sofi-test",
+  "category": "traffic_loss",
+  "arm": "structured+reformulation",
+  "query": "Core switch CoreSwitch-I at 2019-09-13 23:09 UTC. Fault detector probability 0.76. Interface status: port P up; external interface EX up; internal interface IN up. Traffic: P Bits received 152 b/s (baseline 160 b/s, -5%); P Bits sent 200 b/s (baseline 208 b/s, -4%); EX Bits received 248 b/s (baseline 6.9 kb/s, -96%); EX Bits sent 312 b/s (baseline 4.1 kb/s, -92%); IN Bits received 0 b/s (baseline 3.1 kb/s, -100%); IN Bits sent 384 b/s (baseline 7.1 kb/s, -95%). Errors/discards: none. ICMP probe result not collected. Device uptime counter 87389. Observed symptom pattern: Traffic loss with links up (black-holing). Evidence: total traffic -94% vs 30-min baseline; forwarding imbalance fwd_ratio_in_to_ex=+5.7 (log ratio).",
+  "evidence": [
+   "total traffic -94% vs 30-min baseline",
+   "forwarding imbalance fwd_ratio_in_to_ex=+5.7 (log ratio)"
+  ],
+  "retrieved": [
+   "wiki-packet-loss#3",
+   "wiki-packet-loss#5",
+   "rfc2863#66",
+   "wiki-network-congestion#3",
+   "wiki-duplex-mismatch#6",
+   "wiki-network-congestion#20",
+   "wiki-network-congestion#4",
+   "wiki-ethernet-flow-control#4",
+   "wiki-packet-loss#2",
+   "rfc2863#58"
+  ],
+  "keyword_relevant": [
+   true,
+   true,
+   false,
+   true,
+   false,
+   true,
+   true,
+   false,
+   true,
+   false
+  ]
+ }
+]

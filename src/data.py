@@ -22,7 +22,6 @@ import urllib.request
 
 import numpy as np
 import pandas as pd
-from sklearn.model_selection import StratifiedGroupKFold
 
 from . import config
 
@@ -167,25 +166,74 @@ def load_dataset() -> pd.DataFrame:
 
 # --------------------------------------------------------------------------- splits
 
-def assign_splits(df: pd.DataFrame, block_hours: int = 24, seed: int = config.RANDOM_SEED) -> pd.Series:
-    """Stratified train/val/test split (~70/15/15) over whole time blocks.
+def split_groups(df: pd.DataFrame, block_hours: int = 24) -> np.ndarray:
+    """Episode-aware time-block group id for every row.
+
+    Rows are first grouped into ``block_hours`` blocks shared by both switches.
+    A fault episode that crosses a block boundary (e.g. midnight) would otherwise
+    be split between partitions, so every block an episode touches is merged
+    into one group (union-find over blocks).
+    """
+    blocks = (df["timestamp"] // (block_hours * 3600)).astype(int)
+    parent: dict[int, int] = {}
+
+    def find(b: int) -> int:
+        while parent.get(b, b) != b:
+            b = parent[b]
+        return b
+
+    ep = fault_episodes(df)
+    for _, bs in blocks[ep >= 0].groupby(ep[ep >= 0]):
+        roots = sorted({find(b) for b in bs.unique()})
+        for r in roots[1:]:
+            parent[r] = roots[0]
+    return blocks.map(find).to_numpy()
+
+
+def assign_splits(df: pd.DataFrame, block_hours: int = 24, test_frac: float = 0.15,
+                  min_fault_groups: int = 3, seed: int = config.RANDOM_SEED) -> pd.Series:
+    """Train/test split over whole, episode-aware time blocks, stratified at group level.
 
     Adjacent samples of one fault episode are near-duplicates, and both switches
     observe the same episodes, so rows are grouped into time blocks shared across
-    devices; a block is never split between partitions.
+    devices (merged when an episode crosses a block boundary); a group is never
+    split between partitions.
+
+    Only a minority of groups contain any fault, and group sizes vary widely, so
+    row-level stratification over groups can leave the test split with a single
+    fault day. Instead the test split draws (seeded, at random) ``test_frac`` of the
+    fault-bearing groups - at least ``min_fault_groups`` - and then fault-free groups
+    until it holds ``test_frac`` of the rows. Validation happens by grouped
+    cross-validation inside the training partition.
     """
-    groups = (df["timestamp"] // (block_hours * 3600)).to_numpy()
-    y = df["label"].to_numpy()
-    split = np.empty(len(df), dtype=object)
+    groups = split_groups(df, block_hours)
+    stats = pd.DataFrame({"g": groups, "y": df["label"].to_numpy()}).groupby("g")["y"].agg(["size", "sum"])
+    rng = np.random.default_rng(seed)
+    fault_g = rng.permutation(stats.index[stats["sum"] > 0].to_numpy())
+    normal_g = rng.permutation(stats.index[stats["sum"] == 0].to_numpy())
 
-    outer = StratifiedGroupKFold(n_splits=7, shuffle=True, random_state=seed)
-    rest_idx, test_idx = next(outer.split(np.zeros(len(df)), y, groups))
-    split[test_idx] = "test"
+    n_fault = min(len(fault_g) - 1, max(min_fault_groups, round(test_frac * len(fault_g))))
+    test = list(fault_g[:n_fault])
+    target = test_frac * len(df)
+    for g in normal_g:
+        if stats.loc[test, "size"].sum() >= target:
+            break
+        test.append(g)
+    split = np.where(np.isin(groups, test), "test", "train").astype(object)
+    return pd.Series(split, index=df.index, name="split")
 
-    inner = StratifiedGroupKFold(n_splits=6, shuffle=True, random_state=seed + 1)
-    tr, va = next(inner.split(np.zeros(len(rest_idx)), y[rest_idx], groups[rest_idx]))
-    split[rest_idx[tr]] = "train"
-    split[rest_idx[va]] = "val"
+
+def random_row_splits(df: pd.DataFrame, seed: int = config.RANDOM_SEED) -> pd.Series:
+    """The *leaky* alternative: a stratified 85/15 split over individual rows.
+
+    Only used to quantify how much a naive split overstates performance.
+    """
+    from sklearn.model_selection import train_test_split
+
+    idx = np.arange(len(df))
+    _, test = train_test_split(idx, test_size=0.15, stratify=df["label"].to_numpy(), random_state=seed)
+    split = np.full(len(df), "train", dtype=object)
+    split[test] = "test"
     return pd.Series(split, index=df.index, name="split")
 
 

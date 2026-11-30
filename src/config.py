@@ -11,8 +11,8 @@ DATA_DIR = PROJECT_ROOT / "data"
 RAW_DIR = DATA_DIR / "raw"
 PROCESSED_DIR = DATA_DIR / "processed"
 KB_DIR = DATA_DIR / "kb"
-KB_RAW_DIR = KB_DIR / "raw"          # documents downloaded by `netdiag fetch-kb`
-KB_LOCAL_DIR = KB_DIR / "local"      # user-supplied PDFs / HTML / TXT (e.g. vendor guides)
+KB_RAW_DIR = KB_DIR / "raw" # documents downloaded by `netdiag fetch-kb`
+KB_LOCAL_DIR = KB_DIR / "local" # user-supplied PDFs / HTML / TXT (e.g. vendor guides)
 KB_CHUNKS_PATH = KB_DIR / "chunks.jsonl"
 VECTOR_DB_DIR = KB_DIR / "chroma"
 
@@ -40,10 +40,20 @@ SAMPLE_INTERVAL_S = 180       # SOFI polls every 3 minutes
 BASELINE_WINDOW = 10          # samples (30 min) used for the rolling "normal" baseline
 RANDOM_SEED = 42
 
-# --- Retrieval ---
+# --- Retrieval / generation ---
 EMBEDDING_MODEL = os.environ.get("NETDIAG_EMBEDDING_MODEL", "sentence-transformers/all-MiniLM-L6-v2")
 CHUNK_SIZE_WORDS = 180
 CHUNK_OVERLAP_WORDS = 40
+# all-MiniLM-L6-v2 truncates input at 256 word pieces including [CLS]/[SEP]; chunks are
+# closed before their embedding text would exceed this, so nothing is silently cut off.
+CHUNK_MAX_TOKENS = 254
 TOP_K = 5
 # Below this best-hit cosine similarity the agentic step reformulates the query.
 RETRIEVAL_CONFIDENCE_THRESHOLD = 0.45
+
+# Generation backends (see generation.py). All run locally.
+OLLAMA_URL = os.environ.get("NETDIAG_OLLAMA_URL", "http://localhost:11434")
+OLLAMA_MODEL = os.environ.get("NETDIAG_OLLAMA_MODEL", "mistral")
+HF_MODEL = os.environ.get("NETDIAG_HF_MODEL", "Qwen/Qwen2.5-1.5B-Instruct")
+GENERATION_MAX_TOKENS = 600
+GENERATION_TEMPERATURE = 0.0

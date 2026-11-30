@@ -3,6 +3,7 @@ with an agentic query-reformulation step when the first retrieval is low-confide
 
 from __future__ import annotations
 
+import contextlib
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from functools import lru_cache
@@ -51,10 +52,10 @@ class VectorStore:
         self.client = chromadb.PersistentClient(path=str(path))
 
     def rebuild(self, chunks) -> None:
-        try:
+        from chromadb.errors import NotFoundError
+
+        with contextlib.suppress(NotFoundError):  # collection did not exist yet
             self.client.delete_collection(COLLECTION)
-        except Exception:  # collection did not exist yet
-            pass
         col = self.client.create_collection(
             COLLECTION, metadata={"hnsw:space": "cosine"}
         )
@@ -155,7 +156,9 @@ class Retriever:
         if self.rewriter is not None:
             try:
                 candidates.append(self.rewriter(query, category))
-            except Exception as exc:  # fall back to the deterministic expansions
+            # The rewriter is any pluggable callable (Ollama HTTP, local transformers, ...),
+            # so any failure falls back to the deterministic expansions below.
+            except Exception as exc:  # noqa: BLE001
                 result.trace.append(f"LLM rewrite failed: {exc}")
         candidates.append(
             f"{CATEGORIES[category].title}: {CATEGORIES[category].query_terms}"

@@ -37,8 +37,10 @@ class DiagnosisReport:
         lines = [
             f"# Diagnosis - {self.device} at {when}",
             "",
-            (f"**Detector:** {'FAULT' if self.is_fault else 'no fault'} "
-            f"(probability {self.fault_probability:.2f})"),
+            (
+                f"**Detector:** {'FAULT' if self.is_fault else 'no fault'} "
+                f"(probability {self.fault_probability:.2f})"
+            ),
         ]
         if self.true_label is not None:
             lines.append(
@@ -140,10 +142,11 @@ class DiagnosisAssistant:
 def featurize_csv(path) -> pd.DataFrame:
     """Featurize a user-supplied CSV with SOFI columns (``device`` column optional)."""
     import io
+    from pathlib import Path
 
     from . import data
 
-    text = open(path).read().replace("\r\n", "\n").replace("\r", "\n")
+    text = Path(path).read_text().replace("\r\n", "\n").replace("\r", "\n")
     df = pd.read_csv(io.StringIO(text)).rename(
         columns={"SNMP_Availability": "SNMP_availability"}
     )

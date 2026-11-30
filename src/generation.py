@@ -277,7 +277,9 @@ def _hf_cached(model_id: str = config.HF_MODEL) -> bool:
 
         snapshot_download(model_id, local_files_only=True)
         return True
-    except Exception:  # not cached, or huggingface_hub unavailable
+    except (ImportError, OSError, ValueError):
+        # Not installed (ImportError), not cached (LocalEntryNotFoundError is an
+        # OSError) or an invalid model id (HFValidationError is a ValueError).
         return False
 
 

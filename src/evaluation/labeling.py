@@ -150,9 +150,11 @@ def score_labels(path=SAMPLE_CSV) -> dict:
         "",
         summary.to_markdown(index=False),
         "",
-        (f"Agreement with keyword proxy: accuracy {agreement['accuracy']:.2f}, "
-        f"Cohen's kappa {agreement['cohens_kappa']:.2f}, proxy precision {fmt(agreement['proxy_precision'])}, "
-        f"proxy recall {fmt(agreement['proxy_recall'])} (relative to the judged labels)."),
+        (
+            f"Agreement with keyword proxy: accuracy {agreement['accuracy']:.2f}, "
+            f"Cohen's kappa {agreement['cohens_kappa']:.2f}, proxy precision {fmt(agreement['proxy_precision'])}, "
+            f"proxy recall {fmt(agreement['proxy_recall'])} (relative to the judged labels)."
+        ),
     ]
     (config.REPORTS_DIR / "relevance_labels.md").write_text("\n".join(md) + "\n")
     return out

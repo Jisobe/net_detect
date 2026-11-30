@@ -264,12 +264,16 @@ def evaluate_retrieval(k: int = 10, include_sofi: bool = True) -> dict:
     md = [
         "# Retrieval evaluation",
         "",
-        (f"{result['n_queries']} queries ({', '.join(f'{n} {s}' for s, n in result['n_queries_by_source'].items())}), "
-        f"k = {k}, {tokens['n_chunks']} chunks. Relevance = category keyword patterns (see `qrels.json`)."),
+        (
+            f"{result['n_queries']} queries ({', '.join(f'{n} {s}' for s, n in result['n_queries_by_source'].items())}), "
+            f"k = {k}, {tokens['n_chunks']} chunks. Relevance = category keyword patterns (see `qrels.json`)."
+        ),
         "",
-        ("Arms: `raw` = free text only; `structured` = category + evidence query (gold category for "
-        "hand-written queries); `structured+reformulation` = plus the agentic re-query when best cosine < "
-        f"{config.RETRIEVAL_CONFIDENCE_THRESHOLD}."),
+        (
+            "Arms: `raw` = free text only; `structured` = category + evidence query (gold category for "
+            "hand-written queries); `structured+reformulation` = plus the agentic re-query when best cosine < "
+            f"{config.RETRIEVAL_CONFIDENCE_THRESHOLD}."
+        ),
         "",
         "## Overall",
         "",
@@ -283,9 +287,11 @@ def evaluate_retrieval(k: int = 10, include_sofi: bool = True) -> dict:
         "",
         by_cat.to_markdown(index=False),
         "",
-        (f"Chunk embedding length (word pieces incl. special tokens): median {tokens['median']:.0f}, "
-        f"p90 {tokens['p90']:.0f}, max {tokens['max']}; {tokens['n_over_limit']} of {tokens['n_chunks']} "
-        f"exceed the {tokens['limit']}-token encoder limit."),
+        (
+            f"Chunk embedding length (word pieces incl. special tokens): median {tokens['median']:.0f}, "
+            f"p90 {tokens['p90']:.0f}, max {tokens['max']}; {tokens['n_over_limit']} of {tokens['n_chunks']} "
+            f"exceed the {tokens['limit']}-token encoder limit."
+        ),
         "",
         "Relevant chunks per category: "
         + ", ".join(

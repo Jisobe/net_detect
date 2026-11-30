@@ -29,21 +29,27 @@ from .groundedness import groundedness
 
 
 def remediation_steps(text: str) -> int:
-    m = re.search(r"#+\s*Remediation[^\n]*\n(.*?)(\n#+\s|\Z)", text, re.DOTALL | re.IGNORECASE)
+    m = re.search(
+        r"#+\s*Remediation[^\n]*\n(.*?)(\n#+\s|\Z)", text, re.DOTALL | re.IGNORECASE
+    )
     return len(re.findall(r"^\s*\d+[.)]\s", m.group(1), re.MULTILINE)) if m else 0
 
 
 def has_sections(text: str) -> float:
     """Share of the four required report sections present."""
     heads = ("likely root cause", "explanation", "remediation", "confidence")
-    found = {h for h in heads if re.search(rf"^#+\s*{h}", text, re.IGNORECASE | re.MULTILINE)}
+    found = {
+        h for h in heads if re.search(rf"^#+\s*{h}", text, re.IGNORECASE | re.MULTILINE)
+    }
     return len(found) / len(heads)
 
 
 def term_coverage(text: str, category: str) -> float:
     pats = CATEGORIES[category].relevance
     return (
-        sum(bool(re.search(p, text, re.IGNORECASE)) for p in pats) / len(pats) if pats else 0.0
+        sum(bool(re.search(p, text, re.IGNORECASE)) for p in pats) / len(pats)
+        if pats
+        else 0.0
     )
 
 
@@ -164,8 +170,10 @@ def run_comparison(
         + ", ".join(f"{n} ({m})" for n, m in out["backends"].items())
         + ".",
         "",
-        ("Groundedness and citation accuracy apply to generated text only (arms C). "
-        "Citation accuracy is computed over claims that carry a citation."),
+        (
+            "Groundedness and citation accuracy apply to generated text only (arms C). "
+            "Citation accuracy is computed over claims that carry a citation."
+        ),
         "",
         summary.to_markdown(index=False),
         "",

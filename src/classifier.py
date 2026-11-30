@@ -405,13 +405,17 @@ def write_report(results: dict, path=None) -> None:
         "",
         f"Selected: **{sel}** (by {results['selection_criterion']}).",
         "",
-        (f'Always-"no fault" accuracy: {results["full_majority_accuracy"]:.4f} on the full dataset, '),
+        (
+            f'Always-"no fault" accuracy: {results["full_majority_accuracy"]:.4f} on the full dataset, '
+        ),
         f"{results['test_majority_accuracy']:.4f} on the test split.",
         "",
         "## Test split",
         "",
-        ("| model | accuracy | balanced acc | fault precision | fault recall | fault F1 (95% CI) | "
-        "PR-AUC (95% CI) | ROC-AUC | episodes flagged | threshold |"),
+        (
+            "| model | accuracy | balanced acc | fault precision | fault recall | fault F1 (95% CI) | "
+            "PR-AUC (95% CI) | ROC-AUC | episodes flagged | threshold |"
+        ),
         "|---|---|---|---|---|---|---|---|---|---|",
     ]
     for name, m in results["models"].items():
@@ -447,8 +451,10 @@ def write_report(results: dict, path=None) -> None:
             "",
             "## Split-leakage comparison (same protocol, random row split)",
             "",
-            "| model | CV PR-AUC grouped → random | test PR-AUC grouped → random | "
-            "test fault F1 grouped → random | episode recall grouped → random |",
+            (
+                "| model | CV PR-AUC grouped → random | test PR-AUC grouped → random | "
+                "test fault F1 grouped → random | episode recall grouped → random |"
+            ),
             "|---|---|---|---|---|",
         ]
         for name, r in results["leakage_comparison"].items():

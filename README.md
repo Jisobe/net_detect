@@ -37,7 +37,7 @@ netdiag diagnose --csv my_switch.csv # your own CSV with SOFI columns (diagnoses
 
 `auto` picks a running Ollama, else a locally cached `transformers` model, else extractive. To compare backends: `netdiag eval-rag --backends extractive,transformers,ollama`.
 
-**Judged retrieval relevance:** `netdiag label-sample` writes 60 query–passage pairs (12 queries × top 5) to `artifacts/labels/relevance_sample.csv`, shuffled and without the keyword-proxy label. Fill the `relevant` column with 1/0, then `netdiag score-labels` reports P@1 / P@5 / MRR from those judgments and their agreement with the keyword proxy (Cohen's κ). The current labels were drafted by AI and reviewed manually with updates made as necessary.
+**Judged retrieval relevance:** `netdiag label-sample` writes 60 query–passage pairs (12 queries × top 5) to `artifacts/labels/relevance_sample.csv`, shuffled and without the keyword-proxy label. Fill the `relevant` column with 1/0, then `netdiag score-labels` reports P@1 / P@5 / MRR from those judgments and their agreement with the keyword proxy (Cohen's κ). The labels in the repository were drafted by AI then validated and edited/updated manually.
 
 ## Layout
 
@@ -63,7 +63,7 @@ data/kb/local/        drop your own vendor PDFs/HTML here, then `netdiag build-k
 
 ## Data and design decisions
 
-The [SOFI dataset](https://data.mendeley.com/datasets/tc6ysmh5j8/2) (Vargas Arcila et al., 2022; CC BY 4.0) has two CSVs, one per core switch, each with 12,971 samples polled every 180 s between April and September 2019 (about 27 days of polling in total).
+The [SOFI dataset](https://data.mendeley.com/datasets/tc6ysmh5j8/2) (Vargas Arcila et al., 2022; CC BY 4.0) has two CSVs, one per core switch, each with 12,971 samples polled every 180 s on 38 days between 30 April and 20 September 2019 (about 27 days of polling time in total). Faults occur on 16 of those days.
 
 - **The labels are binary.** `class` is only `NE` (no error) or `F` (fault): 196 fault samples per switch (1.5%), in 38 device-level episodes. Both switches share the same episodes and timestamps. The proposal's fault categories are therefore not labelled: stage 1 is a fault **detector**, and the category is inferred by a transparent rule-based **symptom profiler** (`symptoms.py`, `taxonomy.py`). Treat the category as a hypothesis for the engineer, not a classifier output.
 - **Faults mostly look like traffic collapse with links up.** Bits sent and received drop by more than 95% while every interface stays operationally up. Every correctly detected test fault is profiled as `traffic_loss`.
@@ -93,7 +93,7 @@ Held-out test split (4,200 rows, 64 faults, 14 device-level episodes). 95% confi
 - **Accuracy is not informative here.** Every model clears the proposal's 85% accuracy target, but always predicting "no fault" scores 98.5%. Fault-class F1, PR-AUC and episode recall are the meaningful measures.
 - **The random forest is selected** by mean grouped-CV PR-AUC. It is also best on the test split, but the CV fold spread (sd ≈ 0.11–0.19) and the wide test CIs mean the three learned models are not significantly different. All three clearly beat the heuristic and the majority baseline, and the tree ensembles beat logistic regression on CV.
 - **Why fault recall is limited:** the first labelled sample of most episodes still looks normal (the label starts before the symptom), and comparable traffic drops also occur in normal samples, because traffic on these switches is low-volume and bursty. The selected detector flags 35 of 64 test fault samples, in 9 of 14 episodes, with 5 false alarms in 4,136 normal samples.
-- **Split leakage:** with the identical protocol on a random row split, CV PR-AUC rises from 0.42 / 0.46 / 0.36 to 0.56 / 0.64 / 0.47 (GBDT / RF / MLP), and the fold spread shrinks from about 0.13 to about 0.03, so a leaky evaluation looks both better and more certain. Test-split numbers are not comparable between the two protocols, because each protocol has a different test set.
+- **Split leakage:** with the identical protocol on a random row split, CV PR-AUC rises from 0.42 / 0.46 / 0.36 to 0.56 / 0.64 / 0.47 (GBDT / RF / MLP), and the fold spread shrinks from about 0.14 to about 0.06, so a leaky evaluation looks both better and more certain. Test-split numbers are not comparable between the two protocols, because each protocol has a different test set.
 
 ### Stage 2: retrieval (`netdiag eval-retrieval`, k = 10)
 
@@ -122,7 +122,7 @@ For hand-written queries, arms 2 and 3 are given the gold category. Relevance is
 
 #### Checking the keyword proxy against judged relevance (`netdiag score-labels`)
 
-60 query–passage pairs were judged for relevance: the top 5 of the structured + reformulation arm for 12 queries (9 hand-written, 3 SOFI), drawn as a stratified, seeded sample. A passage counts as relevant if it would help an on-call engineer diagnose or fix the problem in that query, not merely share its topic. **Labelling process:** an AI assistant (Claude) drafted all 60 judgments, blind to the proxy labels. The author then reviewed every pair and updates the labels as necessary. This was done in an attempt to reduce bias and the effects of insufficient log knowledge.
+60 query–passage pairs were judged for relevance: the top 5 of the structured + reformulation arm for 12 queries (9 hand-written, 3 SOFI), drawn as a stratified, seeded sample. A passage counts as relevant if it would help an on-call engineer diagnose or fix the problem in that query, not merely share its topic. **Labelling process:** an AI assistant (Claude) labeled the 60 judgments, blind to the proxy labels. The author then reviewed every pair and made updates as necessary . This was done to reduce single-annotator bias and gaps in log-analysis knowledge.
 
 | query set | relevance source | P@1 | P@5 | MRR |
 | --- | --- | --- | --- | --- |
@@ -138,15 +138,15 @@ Agreement between judged and proxy labels: accuracy 0.62, Cohen's κ 0.25 (fair)
 
 ### Stage 2: generation and what RAG adds (`netdiag eval-rag`)
 
-20 detector-flagged samples from the test split (16 true faults, 4 false alarms; all profiled as `traffic_loss`). Every arm sees the same samples, and the generation arms share the same retrieved passages, so differences between C arms come from generation alone.
+20 detector-flagged samples from the test split (16 true faults, 4 false alarms; 18 profiled as `traffic_loss`, 2 unclassified). Every arm sees the same samples, and the generation arms share the same retrieved passages, so differences between C arms come from generation alone.
 
 | arm | words | report sections (of 4) | remediation steps | category-term coverage | citations | passage-grounded claims | ungrounded claims | citation accuracy | latency |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | A detector verdict only | 5 | 0 | 0 | 0.00 | 0 | – | – | – | 0.06 s |
 | B + symptom profile | 38 | 0 | 0 | 0.20 | 0 | – | – | – | 0.13 s |
-| C + RAG, extractive | 181 | 4 | 3.1 | 0.43 | 6.1 | **75%** | **14%** | **100%** (20/20 reports cite) | 0.28 s |
+| C + RAG, extractive | 181 | 4 | 3.0 | 0.43 | 6.0 | **75%** | **14%** | **100%** (20/20 reports cite) | 0.4 s |
 | **C + RAG, Mistral 7B (`ollama`)** | 263 | 4 | 4.4 | 0.42 | 6.5 | 53% | 38% | 55% (20/20 reports cite) | 46 s |
-| C + RAG, Qwen2.5-1.5B (`transformers`) | 371 | 4 | 5.1 | 0.43 | 0.2 | 31% | 62% | 67%, but only 1/20 reports cite | 30 s |
+| C + RAG, Qwen2.5-1.5B (`transformers`) | 371 | 4 | 5.0 | 0.43 | 0.2 | 31% | 62% | 67%, but only 1/20 reports cite | 30 s |
 
 ![Groundedness](artifacts/figures/rag_groundedness.png)
 
@@ -163,7 +163,7 @@ Agreement between judged and proxy labels: accuracy 0.62, Cohen's κ 0.25 (fair)
 - **No ground-truth fault types.** The category is inferred by rules, not learned. A dataset with typed fault labels would allow a real multi-class classifier; `taxonomy.py` and `symptoms.py` were written so one can be swapped in.
 - **Small test set.** 14 device-level episodes (7 distinct incidents seen by both switches). Test metrics have wide CIs; the CV figures are the more reliable comparison.
 - **Retrieval relevance is mostly a keyword proxy**, which shares vocabulary with the query-expansion terms and agrees only fairly with judged relevance (κ 0.25). The judged sample covers 60 pairs from a single reviewer (AI drafted, author reviewed/edited). Judged that way, retrieval for the detected SOFI faults is poor (P@1 0.00), because the corpus lacks black-holing and forwarding-failure guidance. Adding that material (e.g. vendor guides in `data/kb/local/`) is the most valuable next step for stage 2.
-- **Generation grounding.** Even Mistral 7B leaves 38% of claims ungrounded. Its citations are right only 55% of the time. Groundedness is an automatic heuristic that has not been checked against human ratings, and 20 samples, all `traffic_loss`, is a small evaluation.
+- **Generation grounding.** Even Mistral 7B leaves 38% of claims ungrounded. Its citations are right only 55% of the time. Groundedness is an automatic heuristic that has not been checked against human ratings, and 20 samples, almost all `traffic_loss`, is a small evaluation.
 - **Generalisability.** SOFI covers two core switches on one network, so results may not transfer to other topologies or traffic profiles.
 - **Diagnosis-time claim.** The proposal's "faster than a junior engineer" claim needs a timed user study, which has not been run. Suggested protocol: give engineers the same SOFI episodes with (a) the raw dashboard, (b) the detector verdict, (c) the full RAG report. Measure time to a correct root-cause hypothesis and rate the remediation quality.
 - **Vendor guides are not fetched automatically.** Cisco TAC notes block scripted downloads. Save them from a browser into `data/kb/local/` and run `netdiag build-kb`.

@@ -1,5 +1,18 @@
 # ML + RAG Assistant for Wired Network Fault Diagnosis
 
+![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?logo=scikitlearn&logoColor=white)
+![Hugging Face](https://img.shields.io/badge/Hugging%20Face-FFD21E?logo=huggingface&logoColor=black)
+![ChromaDB](https://img.shields.io/badge/ChromaDB-vector%20store-FF6446)
+![Ollama](https://img.shields.io/badge/Ollama-Mistral%207B-000000?logo=ollama&logoColor=white)
+![uv](https://img.shields.io/badge/uv-DE5FE9?logo=uv&logoColor=white)
+![Ruff](https://img.shields.io/badge/Ruff-D7FF64?logo=ruff&logoColor=black)
+![pytest](https://img.shields.io/badge/pytest-0A9EDC?logo=pytest&logoColor=white)
+![Status: completed course project](https://img.shields.io/badge/status-completed%20course%20project-lightgrey)
+
+> [!NOTE]
+> **Completed course project, Fall 2026.** Built for Perspective of Data Science at [Wichita State University](https://www.wichita.edu/). The repo is no longer maintained.
+
 A two-stage prototype that goes from raw switch telemetry to a cited root-cause and remediation report:
 
 1. **Fault detector (stage 1):** a supervised classifier trained on the SOFI dataset's symptom features. Gradient-boosted trees, a random forest and a neural network (MLP) are compared against three baselines.
